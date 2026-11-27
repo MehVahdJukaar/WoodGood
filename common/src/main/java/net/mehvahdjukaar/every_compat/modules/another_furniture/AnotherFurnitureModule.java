@@ -15,7 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
-//SUPPORT: v3.0.1+
+///SUPPORT: v3.0.1+
 public class AnotherFurnitureModule extends EveryCompatModule {
 
     public final SimpleEntrySet<WoodType, Block> tables;
@@ -34,7 +34,12 @@ public class AnotherFurnitureModule extends EveryCompatModule {
 
         flowerBoxes = SimpleEntrySet.builder(WoodType.class, "flower_box",
                        getModBlock("oak_flower_box"), () -> VanillaWoodTypes.OAK,
-                        (w, p) -> new FlowerBoxBlock(p))
+                        (w, p) -> new FlowerBoxBlock(p)
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_flower_box").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                )
                 .addTag(modRes("flower_boxes"), Registries.BLOCK)
                 .addTag(modRes("flower_boxes"), Registries.ITEM)
                 .copyParentDrop()
@@ -49,7 +54,13 @@ public class AnotherFurnitureModule extends EveryCompatModule {
 
         shutters = SimpleEntrySet.builder(WoodType.class, "shutter",
                        getModBlock("oak_shutter"), () -> VanillaWoodTypes.OAK,
-                        (w, p) -> new ShutterBlock(1, p.noOcclusion()))
+                        (w, p) -> new ShutterBlock(1, p)
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_shutter").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                        .noOcclusion()
+                )
                 .addTag(modRes("shutters"), Registries.BLOCK)
                 .addTag(modRes("shutters"), Registries.ITEM)
                 .copyParentDrop()
@@ -104,7 +115,12 @@ public class AnotherFurnitureModule extends EveryCompatModule {
 
         tables = SimpleEntrySet.builder(WoodType.class, "table",
                        getModBlock("oak_table"), () -> VanillaWoodTypes.OAK,
-                        (w, p) -> new TableBlock(p))
+                        (w, p) -> new TableBlock(p)
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_table").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                )
                 .addTag(modRes("tables"), Registries.BLOCK)
                 .addTag(modRes("tables"), Registries.ITEM)
                 .copyParentDrop()
@@ -121,7 +137,12 @@ public class AnotherFurnitureModule extends EveryCompatModule {
 
         chairs = SimpleEntrySet.builder(WoodType.class, "chair",
                        getModBlock("oak_chair"), () -> VanillaWoodTypes.OAK,
-                        (w, p) -> new ChairBlock(1, p))
+                        (w, p) -> new ChairBlock(1, p)
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_chair").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                )
                 .addTag(modRes("chairs"), Registries.BLOCK)
                 .addTag(modRes("chairs"), Registries.ITEM)
                 .defaultRecipe()
@@ -148,6 +169,10 @@ public class AnotherFurnitureModule extends EveryCompatModule {
                        getModBlock("oak_shelf"), () -> VanillaWoodTypes.OAK,
                         (w, p) -> new ShelfBlock(p)
                 )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_shelf").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                )
                 .addTag(modRes("shelves"), Registries.BLOCK, Registries.ITEM)
                 .addTile(getModTile("shelf"))
                 .defaultRecipe()
@@ -164,6 +189,10 @@ public class AnotherFurnitureModule extends EveryCompatModule {
                        getModBlock("oak_drawer"), () -> VanillaWoodTypes.OAK,
                         (w, p) -> new DrawerBlock(p)
                 )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_drawer").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
+                )
                 .addTag(modRes("drawers"), Registries.BLOCK, Registries.ITEM)
                 .addTile(getModTile("drawer"))
                 .defaultRecipe()
@@ -179,6 +208,10 @@ public class AnotherFurnitureModule extends EveryCompatModule {
         benches = SimpleEntrySet.builder(WoodType.class, "bench",
                        getModBlock("oak_bench"), () -> VanillaWoodTypes.OAK,
                         (w, p) -> new BenchBlock(p)
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_drawer").get())
+                        .mapColor(w.getColor())
+                        .sound(w.getSound())
                 )
                 .addTag(modRes("benches"), Registries.BLOCK, Registries.ITEM)
                 .defaultRecipe()
