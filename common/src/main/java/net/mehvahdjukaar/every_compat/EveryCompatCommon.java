@@ -27,6 +27,7 @@ import net.mehvahdjukaar.every_compat.modules.twigs.TwigsModule;
 import net.mehvahdjukaar.every_compat.modules.unusual_furniture.UnusualFurnitureModule;
 import net.mehvahdjukaar.every_compat.modules.valhelsia_furniture.ValhelsiaFurnitureModule;
 import net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule;
+import net.mehvahdjukaar.every_compat.modules.wilder_wild.WilderWildModule;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 
 import java.util.List;
@@ -135,6 +136,7 @@ public class EveryCompatCommon {
             addOptionalModule("unusual_furniture", () -> UnusualFurnitureModule.class);
             addOptionalModule("valhelsia_furniture", () -> ValhelsiaFurnitureModule.class);
             addOptionalModule("variantvanillablocks", () -> VariantVanillaBlocksModule.class);
+            addOptionalModule("wilderwild", () -> WilderWildModule.class);
         }
     }
 

@@ -1,8 +1,7 @@
-package net.mehvahdjukaar.every_compat.modules.fabric.wilder_wild;
+package net.mehvahdjukaar.every_compat.modules.wilder_wild;
 
 import com.google.gson.JsonObject;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
-import net.frozenblock.wilderwild.block.HollowedLogBlock;
+import net.mehvahdjukaar.every_compat.ECPlatStuff;
 import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
@@ -21,10 +20,14 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.function.Consumer;
 
 import static net.mehvahdjukaar.every_compat.misc.TaskRunnerWithFailureCollection.forEachSafely;
@@ -34,16 +37,30 @@ import static net.mehvahdjukaar.every_compat.misc.UtilityTag.createAndAddCustomT
 //SUPPORT: v4.0+
 public class WilderWildModule extends EveryCompatModule {
 
-    public final SimpleEntrySet<WoodType, HollowedLogBlock> hollow_logs;
-    public final SimpleEntrySet<WoodType, HollowedLogBlock> stripped_hollow_logs;
+    public final SimpleEntrySet<WoodType, Block> hollow_logs;
+    public final SimpleEntrySet<WoodType, Block> stripped_hollow_logs;
+
+    //so we work with connector. Since WW is LITERALLY the ONLY fabric exclusive mod that is worth installing
+    private final Constructor<?> hollowedLogConstructor;
+    private final Method registerAxeHollowBehavior;
+    private final Method registerAxeHollowBehaviorStem;
 
     public WilderWildModule(String modId) {
         super(modId, "ww");
+        try {
+            Class<?> c = Class.forName("net.frozenblock.wilderwild.block.HollowedLogBlock");
+
+            hollowedLogConstructor = c.getConstructor(BlockBehaviour.Properties.class);
+            registerAxeHollowBehavior = c.getMethod("registerAxeHollowBehavior", Block.class, Block.class);
+            registerAxeHollowBehaviorStem = c.getMethod("registerAxeHollowBehaviorStem", Block.class, Block.class);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Failed to find Wilder Wild HollowedLogBlock", e);
+        }
         ResourceKey<CreativeModeTab> tab = CreativeModeTabs.BUILDING_BLOCKS;
 
         hollow_logs = SimpleEntrySet.builder(WoodType.class, "log", "hollowed",
-                        getModBlock("hollowed_oak_log", HollowedLogBlock.class), () -> VanillaWoodTypes.OAK,
-                        w -> new HollowedLogBlock(Utils.copyPropertySafe(getModBlock("hollowed_oak_log").get()))
+                        getModBlock("hollowed_oak_log"), () -> VanillaWoodTypes.OAK,
+                        w -> newHollowedLog(Utils.copyPropertySafe(getModBlock("hollowed_oak_log").get()))
                 )
                 .requiresChildren("stripped_log", "wood") //REASON: textures, recipes
                 //TEXTURES: stripped_oak_log, log_top
@@ -76,8 +93,8 @@ public class WilderWildModule extends EveryCompatModule {
         this.addEntry(hollow_logs);
 
         stripped_hollow_logs = SimpleEntrySet.builder(WoodType.class, "log", "stripped_hollowed",
-                        getModBlock("stripped_hollowed_oak_log", HollowedLogBlock.class), () -> VanillaWoodTypes.OAK,
-                        w -> new HollowedLogBlock(Utils.copyPropertySafe(getModBlock("stripped_hollowed_oak_log").get()))
+                        getModBlock("stripped_hollowed_oak_log"), () -> VanillaWoodTypes.OAK,
+                        w -> newHollowedLog(Utils.copyPropertySafe(getModBlock("stripped_hollowed_oak_log").get()))
                 )
                 .requiresChildren("stripped_log", "stripped_wood") //REASON: textures, recipes
                 //TEXTURES: stripped_log, stripped_log_top
@@ -112,6 +129,22 @@ public class WilderWildModule extends EveryCompatModule {
 
     }
 
+    private Block newHollowedLog(BlockBehaviour.Properties properties) {
+        try {
+            return (Block) hollowedLogConstructor.newInstance(properties);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Failed to create hollowed log", e);
+        }
+    }
+
+    private void registerHollowing(Method m, Block log, Block hollowed) {
+        try {
+            m.invoke(null, log, hollowed);
+        } catch (ReflectiveOperationException e) {
+            EveryCompat.LOGGER.error("Failed to register axe hollowing for {}", Utils.getID(log), e);
+        }
+    }
+
     @Override
     public void onModSetup() {
         super.onModSetup();
@@ -119,19 +152,19 @@ public class WilderWildModule extends EveryCompatModule {
         hollow_logs.blocks.forEach((wood, block) -> {
             boolean isStem = Utils.getID(wood.log).toString().contains("stem");
             if (isStem) {
-                HollowedLogBlock.registerAxeHollowBehaviorStem(wood.log, hollow_logs.blocks.get(wood));
+                registerHollowing(registerAxeHollowBehaviorStem, wood.log, hollow_logs.blocks.get(wood));
                 if (doChildrenExistFor(wood,"stripped_log"))
-                    HollowedLogBlock.registerAxeHollowBehaviorStem(wood.getBlockOfThis("stripped_log"), stripped_hollow_logs.blocks.get(wood));
+                    registerHollowing(registerAxeHollowBehaviorStem, wood.getBlockOfThis("stripped_log"), stripped_hollow_logs.blocks.get(wood));
             }
             else {
-                HollowedLogBlock.registerAxeHollowBehavior(wood.log, hollow_logs.blocks.get(wood));
+                registerHollowing(registerAxeHollowBehavior, wood.log, hollow_logs.blocks.get(wood));
                 if (doChildrenExistFor(wood,"stripped_log")) {
-                    HollowedLogBlock.registerAxeHollowBehavior(wood.getBlockOfThis("stripped_log"), stripped_hollow_logs.blocks.get(wood));
+                    registerHollowing(registerAxeHollowBehavior, wood.getBlockOfThis("stripped_log"), stripped_hollow_logs.blocks.get(wood));
                 }
             }
 
             if (doChildrenExistFor(wood, stripped_hollow_logs)) // For stripping the logs
-                StrippableBlockRegistry.register(block, stripped_hollow_logs.blocks.get(wood));
+                ECPlatStuff.registerStripping(block, stripped_hollow_logs.blocks.get(wood));
         });
     }
 

@@ -17,7 +17,6 @@ import net.mehvahdjukaar.every_compat.modules.fabric.mcaw.*;
 import net.mehvahdjukaar.every_compat.modules.fabric.red_bits.RedBitsModule;
 import net.mehvahdjukaar.every_compat.modules.fabric.regions_unexplored.RegionsUnexploredModule;
 import net.mehvahdjukaar.every_compat.modules.fabric.stylish_stiles.StylishStilesModule;
-import net.mehvahdjukaar.every_compat.modules.fabric.wilder_wild.WilderWildModule;
 import net.mehvahdjukaar.every_compat.modules.fabric.wooden_hoppers.WoodenHoppersModule;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 
@@ -67,7 +66,6 @@ public class EveryCompatFabric extends EveryCompatCommon implements ModInitializ
             addOptionalModule("stylishstiles", () -> StylishStilesModule.class);
             addOptionalModule("redbits", () -> RedBitsModule.class);
             addOptionalModule("regions_unexplored", () -> RegionsUnexploredModule.class);
-            addOptionalModule("wilderwild", () -> WilderWildModule.class);
             addOptionalModule("woodenhoppers", () -> WoodenHoppersModule.class);
 
             if (PlatHelper.isModLoaded("mcwdoors")) {
