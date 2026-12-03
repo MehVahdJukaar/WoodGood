@@ -95,7 +95,7 @@ public class HardcodedBlockType {
         if (pendingInfo.isForSupportedModId("valhelsia_structures") && pendingInfo.isForWoodTypeNamespace("quark")) return false;
 
         // MURUBLIGHT_SHELF from Enderscape is preventing SHELF from Copper-Age-Backport or Another-Furniture to be generated
-        if (pendingInfo.isForSupportedModId("copperagebackport|another_furniture") && pendingInfo.isForWoodTypeFullId("enderscape:murublight")) return false;
+        if (pendingInfo.isForSupportedModId("copperagebackport|another_furniture|vanillabackport") && pendingInfo.isForWoodTypeFullId("enderscape:murublight")) return false;
 
         // Curiosities' FANCIED_PLANKS is not getting generated with No-Man's-Land, PINE from Biomes-O'-Plenty & Windswept
         if (pendingInfo.isForSupportedModId("curiosities") && pendingInfo.isForWoodTypeNamespace("biomesoplenty|nomansland|windswept")) return false;
