@@ -18,9 +18,9 @@ public interface EveryCompatPlugin {
      * id of the mod shipping this plugin
      */
     //TODO: make non default and mandatory
-    default String getModId(){
+    default String getModId() {
         return null; //You must implement this. null is temporary
-    };
+    }
 
     void register(PluginEvent registrar);
 
