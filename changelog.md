@@ -13,6 +13,21 @@
 |                                                                                                                                   |
 
 ---
+## v2.11.63
+
+### CHANGES:
+- **Every Compat** (INCLUDED): 
+  - **Carved Wood**'s BOARDS with **Abnormal's Mods** - [#1367](https://github.com/MehVahdJukaar/WoodGood/issues/1367)
+  - **Vanilla Backport**'s SHELF with **enderscape:murublight** - [#1358](https://github.com/MehVahdJukaar/WoodGood/issues/1358)
+- **MULTIPLE MODULES**: Updated blocks' properties to have consistency with original blocks' properties from supported mod - [#1365](https://github.com/MehVahdJukaar/WoodGood/issues/1365)
+  - **Quark**
+  - **Woodworks**
+  - **The Twilight Forest**
+  - **Another Furniture**
+  - **Farmer's Delight**
+
+---
+
 ## v2.11.62
 
 ### HOT-FIXES:
