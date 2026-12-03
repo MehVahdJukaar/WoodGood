@@ -86,9 +86,10 @@ public class HardcodedBlockType {
         //NOTE: Shutterhas built-in support for Environments' WISTERIA and others. It doesn't use isModLoaded() to check if Environments is installed or not, it will still register WISTERIA_SHUTTER
         if (pendingInfo.isForSupportedModId("shutter") && pendingInfo.isForWoodTypeFullId("regions_unexplored:(wisteria|willow|maple|cypress)")) return false;
 
-        // Darker-Depths has a built-in support for Woodworks' BOARDS that caused Architects-Palette's BOARDS to be skipped
-        // Windswept has BOARDS that prevent Architects-Palette's BOARDS from being registered
-        if (pendingInfo.isForSupportedModId("architects_palette") && pendingInfo.isForWoodTypeNamespace("darkerdepths|windswept")) return false;
+        // Ensure the Architects-Palette or Carved-Wood's boards are generated with Wood Mods that already has BOARDS. The Abnormal mods (Upgrade Aquatic, Woodworks) are included, too
+        if (pendingInfo.isForSupportedModId("architects_palette|carved_wood")
+                && pendingInfo.isForWoodTypeNamespace("upgrade_aquatic|autumnity|atmospheric|environmental|caverns_and_chasms|darkerdepths|windswept")
+                && pendingInfo.isForBlockName("board")) return false;
 
         // Valhelsia-Structures' POST, STRIPPED_POST are not generated because Quark has POST and STRIPPED_POST
         if (pendingInfo.isForSupportedModId("valhelsia_structures") && pendingInfo.isForWoodTypeNamespace("quark")) return false;
@@ -120,12 +121,6 @@ public class HardcodedBlockType {
         // Create's windows will be skipped blc [Let's do] Blooming Nature & Meadow already has windows
         if (pendingInfo.isForWoodTypeNamespace("bloomingnature|meadow") && pendingInfo.isForBlockName("window")) return false;
 
-        // ArchitectPalette's boards will be skipped blc Upgrade-Aqautic already has boards but have no recipes & no item in CreativeMode
-        if (pendingInfo.isForSupportedModId("architects_palette") && pendingInfo.isForWoodTypeNamespace("upgrade_aquatic") && pendingInfo.isForBlockName("driftwood_boards|river_boards")) return false;
-
-        // Similar to above, Architect's Palette - boards will be skipped due to the existing boards in Autumnity
-        if (pendingInfo.isForSupportedModId("architects_palette") && pendingInfo.isForWoodTypeNamespace("autumnity") && pendingInfo.isForBlockName("maple_boards")) return false;
-
         // Ensure blocks to be generated because TerraFirmaCraft has similar name of vanilla woodType (oak, acacia, so on)
         if (pendingInfo.isForWoodTypeNamespace("tfc")) return false;
 
@@ -134,9 +129,6 @@ public class HardcodedBlockType {
 
         // we always register everything for these (mehvahdjukaar)
         if (pendingInfo.isForSupportedModId("woodworks") && pendingInfo.isForWoodTypeNamespace("architects_palette")) return false;
-
-        // Ensure the Architects-Palette's boards are generated with Abnormal mods (Upgrade Aquatic, Woodworks)
-        if (pendingInfo.isForSupportedModId("architects_palette") && pendingInfo.isForWoodTypeNamespace("upgrade_aquatic|autumnity|atmospheric|environmental|caverns_and_chasms")) return false;
 
         return null;
     }
