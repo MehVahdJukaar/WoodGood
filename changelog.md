@@ -13,6 +13,17 @@
 |                                                                                                                                   |
 
 ---
+## v2.11.64
+
+### FIXES:
+- **Woodworks** (NF): Corrected a typo in oak_boards' ID - [#1369](https://github.com/MehVahdJukaar/WoodGood/issues/1369)  
+- **Dungeon's Delight** (IT): Added the resourcelocation for wormroot_block's texture - [#1370](https://github.com/MehVahdJukaar/WoodGood/issues/1370)
+
+### CHANGES:
+- **Macaw's Fences & Walls** (C): Added curved_gate & Updated other blocks' tags - [#1368](https://github.com/MehVahdJukaar/WoodGood/issues/1368)
+
+---
+
 ## v2.11.63
 
 ### CHANGES:
