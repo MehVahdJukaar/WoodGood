@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.every_compat.modules.fabric.mcaw;
 
+import net.kikoz.mcwfences.objects.DoubleGate;
 import net.kikoz.mcwfences.objects.FenceHitbox;
 import net.kikoz.mcwfences.objects.WiredFence;
 import net.mehvahdjukaar.every_compat.modules.macaw.MacawFencesModuleAbstract;
@@ -26,20 +27,22 @@ public class MacawFencesModule extends MacawFencesModuleAbstract {
 
     @Override
     public Block newFenceBlock(WoodType woodType, BlockBehaviour.Properties p) {
-        return new FenceBlock(p
-                .strength(1.4F, 2.0F).noOcclusion());
+        return new FenceBlock(p);
     }
 
     @Override
     public Block newFenceGateBlock(WoodType woodType, BlockBehaviour.Properties p) {
-        return new FenceGateBlock(woodType.toVanillaOrOak(), p
-                        .strength(1.4F, 2.0F).noOcclusion());
+        return new FenceGateBlock(woodType.toVanillaOrOak(), p);
     }
 
     @Override
     public Block newWiredFence(WoodType woodType, BlockBehaviour.Properties p) {
-        return new WiredFence(p
-                .strength(1.5F, 2.5F).noOcclusion());
+        return new WiredFence(p);
+    }
+
+    @Override
+    public Block newDoubleGate(WoodType woodType, BlockBehaviour.Properties p) {
+        return new DoubleGate(p.noOcclusion());
     }
 
     @Override

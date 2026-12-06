@@ -8,12 +8,15 @@ import net.mehvahdjukaar.moonlight.api.set.leaves.LeavesType;
 import net.mehvahdjukaar.moonlight.api.set.leaves.VanillaLeavesTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
+
+import static net.mehvahdjukaar.every_compat.misc.UtilityTag.commonTag;
 
 ///SUPPORT v1.2.1+
 public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
@@ -23,7 +26,8 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
             horseFences,
             wiredFences,
             pyramidGates,
-            highleyGates;
+            highleyGates,
+            curvedGate;
     public final SimpleEntrySet<LeavesType, Block> hedges;
 
     public MacawFencesModuleAbstract(String modId) {
@@ -36,12 +40,13 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 )
                 //TEXTURES: log, planks
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(commonTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(commonTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTab(getTab(tab))
                 .defaultRecipe()
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(picketFences);
 
@@ -51,12 +56,15 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 )
                 //TEXTURES: log, planks
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(BlockTags.WOODEN_FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("stockade_fences"), Registries.BLOCK)
+                .addTag(commonTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(commonTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTab(getTab(tab))
                 .defaultRecipe()
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(stockadeFences);
 
@@ -67,12 +75,14 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 .requiresChildren("stripped_log") //REASON: textures
                 //TEXTURES: log, stripped_log (inventory), planks (inventory)
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("horse_fences"))
+                .addTag(commonTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(commonTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTab(getTab(tab))
                 .defaultRecipe()
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(horseFences);
 
@@ -82,13 +92,15 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 )
                 //TEXTURES: log
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("wired_fences"))
+                .addTag(commonTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(commonTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTab(getTab(tab))
                 .defaultRecipe()
                 .setRenderType(RenderLayer.CUTOUT)
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(wiredFences);
 
@@ -99,11 +111,12 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 //TEXTURES: log, planks
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
-                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("pyramid_gates"))
                 .setTab(getTab(tab))
                 .defaultRecipe()
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(pyramidGates);
 
@@ -112,15 +125,38 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                         this::newFenceGateBlock
                 )
                 //TEXTURES: log
-                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK)
                 .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("highley_gates"))
                 .setTab(getTab(tab))
                 .defaultRecipe()
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                .excludedWoodTypes() //REASON: look at its javadoc for the reason
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
                 .build();
         this.addEntry(highleyGates);
+
+        curvedGate = SimpleEntrySet.builder(WoodType.class, "curved_gate",
+                        getModBlock("oak_curved_gate"), () -> VanillaWoodTypes.OAK,
+                        this::newDoubleGate
+                )
+                .setProperties(w -> Utils.copyPropertySafe(getModBlock("oak_curved_gate").get()).sound(w.getSound()))
+                //TEXTURES: log, planks
+                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("curved_double_gates"))
+//                .addTag(BlockTags.FENCES, Registries.BLOCK)
+//                .addTag(BlockTags.WOODEN_FENCES, Registries.BLOCK)
+//                .addTag(BlockTags.WALLS, Registries.BLOCK)
+//                .addTag(commonTag("fences/wooden"))
+//                .addTag(commonTag("fences"))
+                .setTab(getTab(tab))
+                .defaultRecipe()
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
+                .build();
+        this.addEntry(curvedGate);
 
         hedges = SimpleEntrySet.builder(LeavesType.class, "hedge",
                         getModBlock("oak_hedge"), () -> VanillaLeavesTypes.OAK,
@@ -132,13 +168,14 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
                 .addTag(BlockTags.FENCES, Registries.BLOCK)
                 .addTag(BlockTags.WALLS, Registries.BLOCK)
                 .addTag(ItemTags.WALLS, Registries.ITEM)
+                .addTag(modRes("hedges"))
                 .setTab(getTab(tab))
                 .defaultRecipe()
                 .copyParentTint()
                 .addModelTransform(m -> m.replaceWithTextureFromChild("mcwfences:block/oak_leaves",
                         "leaves", CompatSpritesHelper.LOOKS_LIKE_LEAF_TEXTURE))
                 .setRenderType(RenderLayer.CUTOUT_MIPPED)
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
                 .excludeBlockTypes("regions_unexplored:flowering") //REASON: Below have no leave texture
                 .build();
         this.addEntry(hedges);
@@ -149,6 +186,7 @@ public abstract class MacawFencesModuleAbstract extends EveryCompatModule {
     public abstract Block newFenceBlock(WoodType woodType, BlockBehaviour.Properties p);
     public abstract Block newFenceGateBlock(WoodType woodType, BlockBehaviour.Properties p);
     public abstract Block newWiredFence(WoodType woodType, BlockBehaviour.Properties p);
+    public abstract Block newDoubleGate(WoodType woodType, BlockBehaviour.Properties p);
     public abstract Block newFenceHitbox(LeavesType leavesType, BlockBehaviour.Properties p);
 
 }
