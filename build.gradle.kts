@@ -283,8 +283,14 @@ subprojects {
     tasks.withType<JavaCompile> {
         options.compilerArgs.addAll(listOf(
             "-Xmaxerrs", "4000",
-            "-Xlint:deprecation" // Disable the "warning: no comment" during compiling
+            "-Xlint:deprecation"
         ))
+    }
+    // Disable the "warning: no comment" during compiling
+    tasks.withType<Javadoc>().configureEach {
+        (options as StandardJavadocDocletOptions).apply {
+            addStringOption("Xdoclint:all,-missing", "-quiet")
+        }
     }
 
     repositories {
