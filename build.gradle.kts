@@ -294,12 +294,12 @@ subprojects {
     }
 
     repositories {
+        // Flat directory for local mods - MUST be at top
+        flatDir { dirs("mods") }
+
         // Standard repositories
         mavenLocal()
         mavenCentral()
-
-        // Flat directory for local mods
-        flatDir { dirs("mods") }
 
         // Our publishing repo
         maven("https://api.modrinth.com/maven")
@@ -323,7 +323,6 @@ subprojects {
         maven("https://maven.theillusivec4.top/") // Curios API
         maven("https://maven.squiddev.cc") // CC: Tweaked
         maven("https://maven.su5ed.dev/releases") // SU5ED mods
-        maven("https://harleyoconnor.com/maven") // Dynamic Trees
         maven("https://maven.misterpemodder.com/libs-release/") // ShulkerBoxTooltip
         maven("https://maven.firstdarkdev.xyz/snapshots") // FirstDarkDev (snapshots)
         maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven") // NeoForge-config-API-port
