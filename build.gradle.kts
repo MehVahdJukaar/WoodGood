@@ -311,12 +311,12 @@ subprojects {
         maven("https://maven.parchmentmc.org")
 
         maven("https://maven.createmod.net") // Create Mod, Ponder, Flywheel
+        maven("https://mvn.devos.one/releases/") // Registrate, Porting Lib (releases)
+        maven("https://mvn.devos.one/snapshots/") // Registrate, Porting Lib (snapshots)
         maven("https://maven.blamejared.com") // JEI, Vazkii's Mods
         maven("https://maven.ladysnake.org/releases") // Ladysnake mods
         maven("https://maven.tterrag.com/") // Flywheel, EnderIO
         maven("https://maven.ithundxr.dev/snapshots") // Registrate
-        maven("https://mvn.devos.one/releases/") // Registrate, Porting Lib (releases)
-        maven("https://mvn.devos.one/snapshots/") // Registrate, Porting Lib (snapshots)
 //        maven("https://maven.terraformersmc.com/") // EMI
         maven("https://maven.saps.dev/releases") // FTB Mods
 
