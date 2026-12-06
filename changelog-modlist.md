@@ -28,7 +28,6 @@
 | Redbits (403914)                    |   🟩   |
 | Stylish Stiles - Renewed (1210556)  |   🟩   |
 | Villagers Plus (FABRIC)             |   🟩   |
-| Wilder Wild (501983)                |   🟩   |
 | Wooden Hoppers (440985)             |   🟩   |
 |                                     |        |
 
@@ -82,6 +81,7 @@
 | Vanilla Backport (417430)                                                                 |   🟡   |
 | Valhelsia Furniture (694349)                                                              |   🟩   |
 | Villagers Plus {NEOFORGE} (809542)                                                        |   🟩   |
+| Wilder Wild (501983)                                                                      |   🟩   |
 | XanthianZ's Variant Vanilla Blocks (866509)                                               |   🟩   |
 |                                                                                           |        |
 
