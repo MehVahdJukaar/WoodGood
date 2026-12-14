@@ -104,6 +104,9 @@ public class EveryCompatCommon {
                     List.of("autumnity", "upgrade_aquatic", "environmental", "atmospheric", "endergetic", "caverns_and_chasms"),
                     "farmersdelight");
 
+            // More Beautiful Torches
+            addOtherCompatMod("more_beautiful_torches_bop", "biomesoplenty", "more_beautiful_torches");
+
             //!! =========================================== Add Modules ==================================================== \\
             addIfLoaded("another_furniture", () -> AnotherFurnitureModule::new);
             addIfLoaded("backpacked", () -> BackpackedModule::new);
