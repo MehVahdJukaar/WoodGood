@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 
-//SUPPORT: v3.0.0+
+///SUPPORT: v3.1.1+
 public class MoreBeautifulTorches extends SimpleModule {
 
     public final SimpleEntrySet<WoodType, Block> log_wall_torch,
