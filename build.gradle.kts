@@ -294,12 +294,12 @@ subprojects {
     }
 
     repositories {
+        // Flat directory for local mods - MUST be at top
+        flatDir { dirs("mods") }
+
         // Standard repositories
         mavenLocal()
         mavenCentral()
-
-        // Flat directory for local mods
-        flatDir { dirs("mods") }
 
         // Our publishing repo
         maven("https://api.modrinth.com/maven")
@@ -311,19 +311,18 @@ subprojects {
         maven("https://maven.parchmentmc.org")
 
         maven("https://maven.createmod.net") // Create Mod, Ponder, Flywheel
+        maven("https://mvn.devos.one/releases/") // Registrate, Porting Lib (releases)
+        maven("https://mvn.devos.one/snapshots/") // Registrate, Porting Lib (snapshots)
         maven("https://maven.blamejared.com") // JEI, Vazkii's Mods
         maven("https://maven.ladysnake.org/releases") // Ladysnake mods
         maven("https://maven.tterrag.com/") // Flywheel, EnderIO
         maven("https://maven.ithundxr.dev/snapshots") // Registrate
-        maven("https://mvn.devos.one/releases/") // Registrate, Porting Lib (releases)
-        maven("https://mvn.devos.one/snapshots/") // Registrate, Porting Lib (snapshots)
 //        maven("https://maven.terraformersmc.com/") // EMI
         maven("https://maven.saps.dev/releases") // FTB Mods
 
         maven("https://maven.theillusivec4.top/") // Curios API
         maven("https://maven.squiddev.cc") // CC: Tweaked
         maven("https://maven.su5ed.dev/releases") // SU5ED mods
-        maven("https://harleyoconnor.com/maven") // Dynamic Trees
         maven("https://maven.misterpemodder.com/libs-release/") // ShulkerBoxTooltip
         maven("https://maven.firstdarkdev.xyz/snapshots") // FirstDarkDev (snapshots)
         maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven") // NeoForge-config-API-port

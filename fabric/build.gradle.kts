@@ -183,7 +183,7 @@ dependencies {
 
     // ~/fabric/mods LOCAL
     modCompileOnly("local-copper-age-neoforge:copperagebackport-fabric-1.21.1-0.1.4")
-    modCompileOnly("local-dawnoftimebuilder:Dawn Of Time-fabric-1.21.1-1.6.6")
+    modCompileOnly("local-dawnoftimebuilder:dawn-of-time-fabric-1.21.1-1.6.6")
 
     // ======================================== DISABLED FOR A REASON =============================================== \\
 

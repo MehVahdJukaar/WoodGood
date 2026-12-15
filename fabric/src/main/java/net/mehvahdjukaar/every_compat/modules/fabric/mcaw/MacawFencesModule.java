@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.every_compat.modules.fabric.mcaw;
 
+import net.kikoz.mcwfences.objects.DoubleGate;
 import net.kikoz.mcwfences.objects.FenceHitbox;
 import net.kikoz.mcwfences.objects.WiredFence;
 import net.mehvahdjukaar.every_compat.modules.macaw.MacawFencesModuleAbstract;
@@ -25,20 +26,25 @@ public class MacawFencesModule extends MacawFencesModuleAbstract {
 
     @Override
     public Block newFenceBlock(WoodType woodType) {
-        return new FenceBlock(Utils.copyPropertySafe(woodType.planks)
-                .strength(1.4F, 2.0F).noOcclusion());
+        return new FenceBlock(Utils.copyPropertySafe(woodType.planks));
     }
 
     @Override
     public Block newFenceGateBlock(WoodType woodType) {
-        return new FenceGateBlock(woodType.toVanillaOrOak(), Utils.copyPropertySafe(woodType.planks)
-                        .strength(1.4F, 2.0F).noOcclusion());
+        return new FenceGateBlock(woodType.toVanillaOrOak(), Utils.copyPropertySafe(woodType.planks));
     }
 
     @Override
     public Block newWiredFence(WoodType woodType) {
-        return new WiredFence(Utils.copyPropertySafe(woodType.planks)
-                .strength(1.5F, 2.5F).noOcclusion());
+        return new WiredFence(Utils.copyPropertySafe(woodType.planks));
+    }
+
+    @Override
+    public Block newDoubleGate(WoodType woodType) {
+        return new DoubleGate(Utils.copyPropertySafe(getModBlock("oak_curved_gate").get())
+                .sound(woodType.getSound())
+                .noOcclusion()
+        );
     }
 
     @Override

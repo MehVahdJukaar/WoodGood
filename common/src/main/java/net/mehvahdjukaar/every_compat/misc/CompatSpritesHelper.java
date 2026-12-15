@@ -77,6 +77,10 @@ public class CompatSpritesHelper {
         addOptional("minecraft:mushroom_stem", "_side", "minecraft:block/mushroom_stem");
         addOptional("minecraft:mushroom_stem", "_top", "minecraft:block/mushroom_stem");
 
+        // -------------------- Dungeon's Delight - TEMP
+        addOptional("dungeonsdelight", "wormroots_block", "_side", "block/wormroots_block"); //REASON: idk why it is not found, but it may be a bug in Moonlight-Lib
+        addOptional("dungeonsdelight", "wormroots_block", "_top", "block/wormroots_block");
+
         // -------------------- Resonant End
         // Leaves
         addOptional("resonantend", "yellow_chorus_leaves", "leaves", "block/yellow_chorus_vines");

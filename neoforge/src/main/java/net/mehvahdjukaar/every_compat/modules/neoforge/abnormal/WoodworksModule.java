@@ -131,9 +131,9 @@ public class WoodworksModule extends EveryCompatModule {
         this.addEntry(chiseled_bookshelves);
 
         boards = SimpleEntrySet.builder(WoodType.class, "boards",
-                        WoodworksBlocks.OAK_BOARDS, () -> VanillaWoodTypes.OAK,
+                        getModBlock("oak_boards"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RotatedPillarBlock(
-                                Utils.copyPropertySafe(getModBlock("oak_board").get())
+                                Utils.copyPropertySafe(getModBlock("oak_boards").get())
                                         .mapColor(woodType.getColor())
                                         .sound(woodType.getSound())
                         )
