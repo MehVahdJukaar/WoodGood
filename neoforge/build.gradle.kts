@@ -145,7 +145,7 @@ dependencies {
     modCompileOnly("curse.maven:absent-by-design-305840:8030393")
     modCompileOnly("curse.maven:beautify-decorate-633252:5947973")
     modCompileOnly("curse.maven:bibliocraft-legacy-1122260:7740866")
-    modCompileOnly("curse.maven:boatload-337396:7118750") //!! 1.20.1
+    modCompileOnly("maven.modrinth:boatload:6.1.2")
     modCompileOnly("curse.maven:buildersaddition-389697:8155184")
     modCompileOnly("curse.maven:curiosities-syndicate-1489190:7893051") // Blueprint
     modCompileOnly("curse.maven:decoration-delight-687475:5563942") //!! 1.20.1
