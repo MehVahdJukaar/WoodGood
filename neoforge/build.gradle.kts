@@ -86,7 +86,7 @@ dependencies {
     //+ REQUIRED - The modules access libaries from below - ONLY IN NEOFORGE
     modCompileOnly("curse.maven:framework-549225:7530361") // Refurbished-Furniture, +Mighty-Mail, Backpacked
     modCompileOnly("curse.maven:titanium-287342:7951516") // Functional-Storage
-    modCompileOnly("curse.maven:blueprint-382216:8048607") // The-Outer-End, Woodworks, Boatload, Upgrade-Aquatic, Curiosities!, Autumnity
+    modImplementation("curse.maven:blueprint-382216:10307729") // The-Outer-End, Woodworks, Boatload, Upgrade-Aquatic, Curiosities!, Autumnity
     modCompileOnly("curse.maven:valhelsia-core-416935:6296775") // Valhelsia Structure, Valhelsia Furniture
 
     //+ OTHER MAVENs
@@ -145,7 +145,7 @@ dependencies {
     modCompileOnly("curse.maven:absent-by-design-305840:8030393")
     modCompileOnly("curse.maven:beautify-decorate-633252:5947973")
     modCompileOnly("curse.maven:bibliocraft-legacy-1122260:7740866")
-    modCompileOnly("maven.modrinth:boatload:6.1.2")
+    modImplementation("maven.modrinth:boatload:6.1.2")
     modCompileOnly("curse.maven:buildersaddition-389697:8155184")
     modCompileOnly("curse.maven:curiosities-syndicate-1489190:7893051") // Blueprint
     modCompileOnly("curse.maven:decoration-delight-687475:5563942") //!! 1.20.1

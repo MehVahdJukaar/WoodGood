@@ -1,23 +1,28 @@
 package net.mehvahdjukaar.every_compat.modules.neoforge.abnormal;
 
-import com.teamabnormals.boatload.common.item.FurnaceBoatItem;
-import com.teamabnormals.boatload.common.item.LargeBoatItem;
-import com.teamabnormals.boatload.core.api.BoatloadBoatType;
 import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.ItemOnlyEntrySet;
 import net.mehvahdjukaar.every_compat.misc.UtilityTexture;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
+import net.mehvahdjukaar.moonlight.api.misc.Registrator;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.moonlight.api.resources.BlockTypeResTransformer;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.moonlight.api.util.DispenserHelper;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -26,15 +31,20 @@ import java.util.function.Consumer;
 public class BoatLoadModule extends EveryCompatModule {
     public final ItemOnlyEntrySet<WoodType, Item> largeBoats;
     public final ItemOnlyEntrySet<WoodType, Item> furnaceBoats;
-    public final Map<WoodType, BoatloadBoatType> boatTypes = new HashMap<>();
+    public EntityType<WoodLargeBoat> largeBoatEntity;
+    public EntityType<WoodFurnaceBoat> furnaceBoatEntity;
+    private final Map<String, ResourceLocation> entityTextures = new ConcurrentHashMap<>();
+
+    public static BoatLoadModule INSTANCE;
 
     public BoatLoadModule(String modId) {
         super(modId, "abnbl");
+        INSTANCE = this;
         ResourceKey<CreativeModeTab> tab = CreativeModeTabs.TOOLS_AND_UTILITIES;
 
         largeBoats = ItemOnlyEntrySet.builder(WoodType.class, "boat", "large",
                         getModItem("large_oak_boat"), () -> VanillaWoodTypes.OAK,
-                        w -> new LargeBoatItem(getBoatType(w))
+                        WoodLargeBoatItem::new
                 )
                 .setTab(getTab(tab))
                 .requiresChildren("boat", "chest_boat") //REASON: recipes, boatload tab event
@@ -46,7 +56,7 @@ public class BoatLoadModule extends EveryCompatModule {
 
         furnaceBoats = ItemOnlyEntrySet.builder(WoodType.class, "furnace_boat",
                         getModItem("oak_furnace_boat"), () -> VanillaWoodTypes.OAK,
-                        w -> new FurnaceBoatItem(getBoatType(w))
+                        WoodFurnaceBoatItem::new
                 )
                 .setTab(getTab(tab))
                 .requiresChildren("boat", "chest_boat") //REASON: recipes, boatload tab event
@@ -55,19 +65,41 @@ public class BoatLoadModule extends EveryCompatModule {
                 .addRecipe(modRes("oak_furnace_boat"))
                 .build();
         this.addEntry(furnaceBoats);
+
+        if (PlatHelper.getPhysicalSide().isClient()) {
+            BoatLoadClient.init(this);
+        }
     }
 
-    private BoatloadBoatType getBoatType(WoodType w) {
-        return boatTypes.computeIfAbsent(w, k -> BoatloadBoatType.register(new BoatloadBoatType(
-                EveryCompat.res(this.shortenedId() + "/" + w.getAppendableId()),
-                () -> w.getItemOfThis("planks"),
-                () -> w.getItemOfThis("boat"),
-                () -> w.getItemOfThis("chest_boat"),
-                () -> furnaceBoats.items.get(w),
-                () -> largeBoats.items.get(w),
-                w.canBurn(),
-                false
-        )));
+    @Override
+    public void onModSetup() {
+        super.onModSetup();
+        largeBoats.items.forEach((w, i) -> DispenserHelper.registerCustomBehavior(
+                new WoodBoatDispenseBehavior(i, (l, x, y, z) -> new WoodLargeBoat(l, x, y, z, w))));
+        furnaceBoats.items.forEach((w, i) -> DispenserHelper.registerCustomBehavior(
+                new WoodBoatDispenseBehavior(i, (l, x, y, z) -> new WoodFurnaceBoat(l, x, y, z, w))));
+    }
+
+    @Override
+    public void registerEntities(Registrator<EntityType<?>> registry) {
+        ResourceLocation largeId = EveryCompat.res(shortenedId() + "/large_boat");
+        largeBoatEntity = EntityType.Builder.<WoodLargeBoat>of(WoodLargeBoat::new, MobCategory.MISC)
+                .sized(2.5f, 0.5625f).eyeHeight(0.5625f).clientTrackingRange(10).build(largeId.toString());
+        registry.register(largeId, largeBoatEntity);
+
+        ResourceLocation furnaceId = EveryCompat.res(shortenedId() + "/furnace_boat");
+        furnaceBoatEntity = EntityType.Builder.<WoodFurnaceBoat>of(WoodFurnaceBoat::new, MobCategory.MISC)
+                .sized(1.375f, 0.5625f).eyeHeight(0.5625f).clientTrackingRange(10).build(furnaceId.toString());
+        registry.register(furnaceId, furnaceBoatEntity);
+    }
+
+    public ResourceLocation getEntityTexture(WoodType wood, boolean furnace, boolean lit) {
+        return entityTextures.computeIfAbsent(wood.getId() + "/" + furnace + "/" + lit, k -> {
+            Item boat = (furnace ? furnaceBoats : largeBoats).items.get(wood);
+            String base = furnace ? (lit ? "entity/furnace_boat/oak_on" : "entity/furnace_boat/oak") : "entity/large_boat/oak";
+            String path = BlockTypeResTransformer.replaceFullGenericType(base, wood, Utils.getID(boat), "oak", null, 2);
+            return EveryCompat.res(path).withPrefix("textures/").withSuffix(".png");
+        });
     }
 
     @Override
