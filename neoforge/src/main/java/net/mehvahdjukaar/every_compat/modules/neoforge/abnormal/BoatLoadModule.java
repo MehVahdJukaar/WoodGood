@@ -38,7 +38,7 @@ public class BoatLoadModule extends EveryCompatModule {
                         w -> new LargeBoatItem(getBoatType(w))
                 )
                 .setTab(getTab(tab))
-                .requiresChildren("boat") //REASON: recipes
+                .requiresChildren("boat", "chest_boat") //REASON: recipes, boatload tab event
                 .addTag(ItemTags.BOATS, Registries.ITEM)
                 .addTag(modRes("large_boats"), Registries.ITEM)
                 .addRecipe(modRes("large_oak_boat"))
@@ -50,7 +50,7 @@ public class BoatLoadModule extends EveryCompatModule {
                         w -> new FurnaceBoatItem(getBoatType(w))
                 )
                 .setTab(getTab(tab))
-                .requiresChildren("boat") //REASON: recipes
+                .requiresChildren("boat", "chest_boat") //REASON: recipes, boatload tab event
                 .addTag(ItemTags.BOATS, Registries.ITEM)
                 .addTag(modRes("furnace_boats"), Registries.ITEM)
                 .addRecipe(modRes("oak_furnace_boat"))
