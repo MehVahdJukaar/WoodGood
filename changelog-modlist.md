@@ -1,6 +1,7 @@
 ## LEGENDS:
 - 🟩 - AVAILABLE
 - 🟥 - NOT AVAILABLE
+- 🟤 - Outdated Built-In Module that required the mod's DEV to update it
 - 🟡 - Built-in Module within the mod, not Every Compat's
 - 🟠 - Older version will only supported & Will be removed in the future (Use "Find" to search "LIMITED" via Changelog for details)
 - ❔ - Don't know when it will be update to 1.21.1
@@ -43,7 +44,7 @@
 | Bountiful Fares (972289)                                                                  |   🟡   |
 | Building But Better (989479)                                                              |   ❔   |
 | Camp Chair (531744)                                                                       |   ❔   |
-| Carpentry & Chisels (1280995)                                                             |   🟡   |
+| Carpentry & Chisels (1280995)                                                             |   🟤   |
 | Carved Wood (1335174)                                                                     |   🟡   |
 | Chipped (456956)                                                                          |   🟩   |
 | Chopper's Delight (1339974)                                                               |   🟡   |
