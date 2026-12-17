@@ -194,13 +194,13 @@ public abstract class ECModules {
     }
 
     public static void forAllModules(Consumer<CompatModule> action) {
-        for (var m : ACTIVE_MODULES.values()) {
+        for (var m : getActiveModules()) {
             executeOrFail(() -> action.accept(m), m);
         }
     }
 
-    public static Collection<CompatModule> getActiveModules() {
-        return ACTIVE_MODULES.values();
+    public static synchronized Collection<CompatModule> getActiveModules() {
+        return new ArrayList<>(ACTIVE_MODULES.values());
     }
 
     // mod ids of every registered module, for the hazardous-config blacklist picker
