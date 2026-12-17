@@ -200,7 +200,7 @@ public abstract class EveryCompat {
     }
 
     public static void forAllModules(Consumer<CompatModule> action) {
-        for (var m : ACTIVE_MODULES.values()) {
+        for (var m : getActiveModules()) {
             executeOrFail(() -> action.accept(m), m);
         }
     }
@@ -394,8 +394,8 @@ public abstract class EveryCompat {
         return ACTIVE_MODULES.keySet().stream().sorted().toList();
     }
 
-    public static Collection<CompatModule> getActiveModules() {
-        return ACTIVE_MODULES.values();
+    public static synchronized Collection<CompatModule> getActiveModules() {
+        return new ArrayList<>(ACTIVE_MODULES.values());
     }
 
     /// Total amount of blocks all active modules have registered
