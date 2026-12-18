@@ -34,7 +34,7 @@ import static net.mehvahdjukaar.every_compat.common_classes.CompatChestTexture.c
 import static net.mehvahdjukaar.every_compat.common_classes.CompatChestTexture.generateChestTexture;
 import static net.mehvahdjukaar.every_compat.misc.TaskRunnerWithFailureCollection.forEachSafely;
 
-///SUPPORT: FABRIC-v1.5.8+ | NEOFORGE-v1.5.9+
+///SUPPORT: FABRIC-v1.5.8+ | NEOFORGE-v1.5.15+
 public class MoreChestVariantsModule extends EveryCompatModule {
 
     public final SimpleEntrySet<WoodType, Block> chests;
@@ -139,24 +139,24 @@ public class MoreChestVariantsModule extends EveryCompatModule {
 
                 // SINGLE
                 generateChestTexture(sink, manager, shortenedId(), wood,
-                        modRes("entity/chest/acacia"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_normal_m"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_normal_o"),
-                        null
+                        modRes("entity/chest/oak"),
+                        EveryCompat.res("entity/mcv_chest_normal_m"),
+                        EveryCompat.res("entity/mcv_chest_normal_o"),
+                        EveryCompat.res("entity/mcv_trapped_normal_o"), 0
                 );
                 // LEFT
                 generateChestTexture(sink, manager, shortenedId(), wood,
-                        modRes("entity/chest/acacia_left"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_left_m"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_left_o"),
-                        null
+                        modRes("entity/chest/oak_left"),
+                        EveryCompat.res("entity/mcv_chest_left_m"),
+                        EveryCompat.res("entity/mcv_chest_left_o"),
+                        EveryCompat.res("entity/mcv_trapped_left_o"), 0
                 );
                 // RIGHT
                 generateChestTexture(sink, manager, shortenedId(), wood,
-                        modRes("entity/chest/acacia_right"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_right_m"),
-                        EveryCompat.res("quark_variant_chests/oak_chest_right_o"),
-                        null
+                        modRes("entity/chest/oak_right"),
+                        EveryCompat.res("entity/mcv_chest_right_m"),
+                        EveryCompat.res("entity/mcv_chest_right_o"),
+                        EveryCompat.res("entity/mcv_trapped_right_o"), 0
                 );
             })
 
