@@ -31,18 +31,16 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import static net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys.*;
+import static net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys.PLANKS;
+import static net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys.STRIPPED_LOG;
 
-//SUPPORT: v0.1.3+
 //credits to partonetrain
+///SUPPORT: v0.1.3+
 public class BlockBoxModule extends EveryCompatModule {
 
     public final SimpleEntrySet<WoodType, Block> seat;
-
-    public final SimpleEntrySet<WoodType, Block> palisade;
-    public final SimpleEntrySet<WoodType, Block> spikedPalisade;
-    public final SimpleEntrySet<WoodType, Block> strippedPalisade;
-    public final SimpleEntrySet<WoodType, Block> strippedSpikedPalisade;
+    public final SimpleEntrySet<WoodType, Block> palisade, stripped_palisade;
+    public final SimpleEntrySet<WoodType, Block> spiked_palisade, stripped_spiked_palisade;
 
     //texture constants since they are used more than once
     public static final String BLOCK_OAK_PALISADE_CORE = "block/oak_palisade_core";
@@ -53,15 +51,16 @@ public class BlockBoxModule extends EveryCompatModule {
 
     public BlockBoxModule(String modId) {
         super(modId, "bb");
-        ResourceLocation creativeTabRL = ModCreativeTabs.TAB_BLOCK_BOX.getId();
+        var creativeTabRL = getTab(ModCreativeTabs.TAB_BLOCK_BOX.getId());
 
         this.seat = SimpleEntrySet.builder(WoodType.class, "seat",
                         getModBlock("oak_seat"), () -> VanillaWoodTypes.OAK,
-                        w -> new SeatBlock(copyProperties(getModBlock("oak_seat").get(), w, null)))
+                        w -> new SeatBlock(copyProperties(getModBlock("oak_seat").get(), w, null))
+                )
                 .requiresChildren(PLANKS) //REASON: recipes
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .addTag(modRes("wooden_seats"), Registries.BLOCK, Registries.ITEM)
-                .setTab(getTab(creativeTabRL))
+                .setTab(creativeTabRL)
                 .addRecipe(modRes("oak_seat"))
                 .copyParentDrop()
                 .addTexture(modRes("block/oak_seat_side"))
@@ -71,77 +70,96 @@ public class BlockBoxModule extends EveryCompatModule {
 
         this.palisade = SimpleEntrySet.builder(WoodType.class, "palisade",
                         getModBlock("oak_palisade"), () -> VanillaWoodTypes.OAK,
-                        w -> new PalisadeBlock(getPalisadeForm(w, PalisadeForm.SPIKED), getPalisadeForm(w, PalisadeForm.STRIPPED),
+                        w -> new PalisadeBlock(
+                                //REASON: Some WoodTypes don't have STRIPPED_LOG
+                                (w.getBlockOfThis(STRIPPED_LOG) != null) ? getPalisadeForm(w, PalisadeType.SPIKED) : null,
+                                (w.getBlockOfThis(STRIPPED_LOG) != null) ? getPalisadeForm(w, PalisadeType.STRIPPED) : null,
                                 palisadeProperties(w))
-                        )
-                .requiresChildren(LOG) //REASON: recipes
-                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(modRes("palisades"), Registries.BLOCK, Registries.ITEM)
-                .setTab(getTab(creativeTabRL))
-                .copyParentDrop()
-                .addRecipe(modRes("oak_palisade"))
-                .addRecipe(modRes("oak_palisade_from_spiked"))
+                )
+//                .requiresChildren(STRIPPED_LOG) //REASON: strippable
+                //TEXTURES: oak_palisade_side
                 .addTexture(modRes(BLOCK_OAK_PALISADE_CORE), PaletteStrategies.PLANKS_STANDARD)
                 .addTexture(modRes(BLOCK_OAK_PALISADE_TOP), PaletteStrategies.LOG_TOP_STANDARD) //<-- spike texture in here
-                .setRenderType(RenderLayer.CUTOUT)
-                .build();
-        this.addEntry(palisade);
-        this.spikedPalisade = SimpleEntrySet.builder(WoodType.class, "palisade", "spiked",
-                        getModBlock("spiked_oak_palisade"), () -> VanillaWoodTypes.OAK,
-                        w -> new SpikedPalisadeBlock(getPalisadeForm(w, PalisadeForm.STRIPPED_SPIKED), palisadeProperties(w)))
-                .requiresChildren(LOG)
-                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(modRes("spiked_palisades"), Registries.BLOCK, Registries.ITEM)
-                .setTab(getTab(creativeTabRL))
-                .copyParentDrop()
-                .addRecipe(modRes("spiked_oak_palisade"))
-                .addTexture(modRes(BLOCK_OAK_PALISADE_CORE), PaletteStrategies.PLANKS_STANDARD)
-                .addTexture(modRes(BLOCK_OAK_PALISADE_TOP), PaletteStrategies.LOG_TOP_STANDARD)
-                .setRenderType(RenderLayer.CUTOUT)
-                .build();
-        this.addEntry(spikedPalisade);
-
-        this.strippedPalisade = SimpleEntrySet.builder(WoodType.class, "palisade", "stripped",
-                        getModBlock("stripped_oak_palisade"), () -> VanillaWoodTypes.OAK,
-                        w -> new PalisadeBlock(getPalisadeForm(w, PalisadeForm.STRIPPED_SPIKED), null, palisadeProperties(w)))
-                .requiresChildren(STRIPPED_LOG) //REASON: recipes
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .addTag(modRes("palisades"), Registries.BLOCK, Registries.ITEM)
-                .setTab(getTab(creativeTabRL))
+                .setTab(creativeTabRL)
+                .setRenderType(RenderLayer.CUTOUT)
+                .addRecipe(modRes("oak_palisade"))
+                .addRecipe(modRes("oak_palisade_from_spiked"))
                 .copyParentDrop()
+                .build();
+        this.addEntry(palisade);
+
+        this.stripped_palisade = SimpleEntrySet.builder(WoodType.class, "palisade", "stripped",
+                        getModBlock("stripped_oak_palisade"), () -> VanillaWoodTypes.OAK,
+                        w -> new PalisadeBlock(getPalisadeForm(w, PalisadeType.STRIPPED_SPIKED),
+                                null,
+                                palisadeProperties(w))
+                )
+                .requiresChildren(STRIPPED_LOG) //REASON: recipes, textures
+                //TEXTURES: stripped_oak_palisade_side
+                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_CORE), PaletteStrategies.STRIPPED_LOG_SIDE_STANDARD)
+                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_TOP), PaletteStrategies.STRIPPED_LOG_TOP_STANDARD)
+                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(modRes("palisades"), Registries.BLOCK, Registries.ITEM)
+                .setTab(creativeTabRL)
+                .setRenderType(RenderLayer.CUTOUT)
                 .addRecipe(modRes("stripped_oak_palisade"))
                 .addRecipe(modRes("stripped_oak_palisade_from_spiked"))
-                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_CORE), PaletteStrategies.STRIPPED_LOG_SIDE_STANDARD)
-                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_TOP), PaletteStrategies.STRIPPED_LOG_TOP_STANDARD)
-                .setRenderType(RenderLayer.CUTOUT)
+                .copyParentDrop()
                 .build();
-        this.addEntry(strippedPalisade);
-        this.strippedSpikedPalisade = SimpleEntrySet.builder(WoodType.class, "palisade", "stripped_spiked",
-                        getModBlock("stripped_spiked_oak_palisade"), () -> VanillaWoodTypes.OAK,
-                        w -> new SpikedPalisadeBlock(null, palisadeProperties(w)))
-                .requiresChildren(STRIPPED_LOG)
+        this.addEntry(stripped_palisade);
+
+        this.spiked_palisade = SimpleEntrySet.builder(WoodType.class, "palisade", "spiked",
+                        getModBlock("spiked_oak_palisade"), () -> VanillaWoodTypes.OAK,
+                        w -> new SpikedPalisadeBlock(
+                                //REASON: Some WoodType don't have STRIPPED_LOG
+                                (w.getBlockOfThis(STRIPPED_LOG) != null) ? getPalisadeForm(w, PalisadeType.STRIPPED_SPIKED) : null,
+                                palisadeProperties(w))
+                )
+                //TEXTURES: oak_palisade_core, oak_palisade_side (manual), oak_palisade_top
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .addTag(modRes("spiked_palisades"), Registries.BLOCK, Registries.ITEM)
-                .setTab(getTab(creativeTabRL))
+                .setTab(creativeTabRL)
+                .setRenderType(RenderLayer.CUTOUT)
+                .addRecipe(modRes("spiked_oak_palisade"))
+                .copyParentDrop()
+                .build();
+        this.addEntry(spiked_palisade);
+
+        this.stripped_spiked_palisade = SimpleEntrySet.builder(WoodType.class, "palisade", "stripped_spiked",
+                        getModBlock("stripped_spiked_oak_palisade"), () -> VanillaWoodTypes.OAK,
+                        w -> new SpikedPalisadeBlock(null, palisadeProperties(w))
+                )
+                .requiresChildren(STRIPPED_LOG)
+                //TEXTURES: stripped_oak_palisade_core, stripped_oak_palisade_side (manual), stripped_oak_palisade_top
+                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(modRes("spiked_palisades"), Registries.BLOCK, Registries.ITEM)
+                .setTab(creativeTabRL)
                 .copyParentDrop()
                 .addRecipe(modRes("stripped_spiked_oak_palisade"))
-                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_CORE), PaletteStrategies.STRIPPED_LOG_SIDE_STANDARD)
-                .addTexture(modRes(BLOCK_STRIPPED_OAK_PALISADE_TOP), PaletteStrategies.STRIPPED_LOG_TOP_STANDARD)
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(strippedSpikedPalisade);
+        this.addEntry(stripped_spiked_palisade);
 
     }
 
     @Override
+    // TEXTURES
     public void addDynamicClientResources(Consumer<ResourceGenTask> executor) {
         super.addDynamicClientResources(executor);
         executor.accept((manager, sink) -> {
-            for (var entry : List.of(palisade, spikedPalisade)) {
+            for (var entry : List.of(palisade, spiked_palisade)) {
                 entry.blocks.forEach((w, block) -> addPalisadeSide(manager, sink, w, w.log, "", false, block));
             }
-            for (var e : List.of(strippedPalisade, strippedSpikedPalisade)) {
-                e.blocks.forEach((w, block) -> addPalisadeSide(manager, sink, w, w.getBlockOfThis("stripped_log"), "stripped_", true, block));
+            for (var entry : List.of(stripped_palisade, stripped_spiked_palisade)) {
+                entry.blocks.forEach((w, block) -> {
+                    Block stripped = stripped_palisade.blocks.get(w);
+                    Block stripped_spike = stripped_spiked_palisade.blocks.get(w);
+                    if (stripped != null && stripped_spike != null) {
+                        addPalisadeSide(manager, sink, w, w.getBlockOfThis(STRIPPED_LOG), "stripped_", true, block);
+                    }
+                });
             }
         });
     }
@@ -193,27 +211,27 @@ public class BlockBoxModule extends EveryCompatModule {
         }
     }
 
-    private BlockBehaviour.Properties palisadeProperties(WoodType w) {
+    private BlockBehaviour.Properties palisadeProperties(WoodType woodType) {
         // blockbox gives nether palisades the stem sound
-        return copyProperties(this.palisade.getBaseBlock(), w, w.canBurn() ? SoundType.WOOD : SoundType.STEM);
+        return copyProperties(this.palisade.getBaseBlock(), woodType, woodType.canBurn() ? SoundType.WOOD : SoundType.STEM);
     }
 
-    private static BlockBehaviour.Properties copyProperties(Block base, WoodType w, @Nullable SoundType sound) {
-        var p = BlockBehaviour.Properties.ofFullCopy(base).mapColor(w.getColor());
+    private static BlockBehaviour.Properties copyProperties(Block base, WoodType woodType, @Nullable SoundType sound) {
+        var p = BlockBehaviour.Properties.ofFullCopy(base).mapColor(woodType.getColor());
         if (sound != null) p.sound(sound);
         return p;
     }
 
-    public Supplier<Block> getPalisadeForm(WoodType woodType, PalisadeForm palisadeForm){
-        return () -> switch (palisadeForm){
+    public Supplier<Block> getPalisadeForm(WoodType woodType, PalisadeType palisadeType){
+        return () -> switch (palisadeType){
             case NORMAL -> palisade.blocks.get(woodType);
-            case SPIKED -> spikedPalisade.blocks.get(woodType);
-            case STRIPPED -> strippedPalisade.blocks.get(woodType);
-            case STRIPPED_SPIKED -> strippedSpikedPalisade.blocks.get(woodType);
+            case SPIKED -> spiked_palisade.blocks.get(woodType);
+            case STRIPPED -> stripped_palisade.blocks.get(woodType);
+            case STRIPPED_SPIKED -> stripped_spiked_palisade.blocks.get(woodType);
         };
     }
 
-    public enum PalisadeForm {
+    public enum PalisadeType {
         NORMAL,
         SPIKED,
         STRIPPED,
