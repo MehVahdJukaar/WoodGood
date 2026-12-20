@@ -13,6 +13,19 @@
 |                                                                                                                                   |
 
 ---
+## v2.11.65
+
+### CHANGES:
+- **Every Compat** (C): Improved the spamming logs for missing textures - it only will log 8 missing textures
+
+### FIXES
+- **Every Compat** (C): 
+  - Concurrency Fix - [#1379](https://github.com/MehVahdJukaar/WoodGood/issues/1379)
+- **More Chest Variants by LieOnLion** (C): Fixed the missing textures for CHEST & TRAPPED_CHEST - [#1375](https://github.com/MehVahdJukaar/WoodGood/issues/1375)
+- **The Block Box** (NF): Fixed crash - [#1373](https://github.com/MehVahdJukaar/WoodGood/issues/1373)
+
+---
+
 ## v2.11.64
 
 ### FIXES:
