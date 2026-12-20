@@ -70,7 +70,7 @@ dependencies {
 //    modRuntimeOnly("curse.maven:citadel-331936:5143956") // Alex's Cave //!! 1.20.1
 //    modRuntimeOnly("curse.maven:structure-gel-api-378802:5188368") // Blue-Skies //!! 1.20.1
 //    modRuntimeOnly("curse.maven:monolib-968432:6123990") //v2.0.0 | More-Beautiful-Torches
-//    modRuntimeOnly("curse.maven:quad-932715:5900860") // v1.2.9 | More-Chest-Variants, More-Crafting-Table
+    modRuntimeOnly("curse.maven:quad-932715:5900860") // v1.2.9 | More-Chest-Variants, More-Crafting-Table
 //    modRuntimeOnly("curse.maven:lithostitched-936015:9170709") // v1.8.1 | Regions-Unexplored
 //    modRuntimeOnly("curse.maven:platform-997634:8075942") // v1.3.3 | Vanilla-Backport
 
@@ -86,7 +86,7 @@ dependencies {
     //+ REQUIRED - The modules access libaries from below - ONLY IN NEOFORGE
     modCompileOnly("curse.maven:framework-549225:7530361") // Refurbished-Furniture, +Mighty-Mail, Backpacked
     modCompileOnly("curse.maven:titanium-287342:7951516") // Functional-Storage
-    modImplementation("curse.maven:blueprint-382216:10307729") // The-Outer-End, Woodworks, Boatload, Upgrade-Aquatic, Curiosities!, Autumnity
+    modCompileOnly("curse.maven:blueprint-382216:10307729") // The-Outer-End, Woodworks, Boatload, Upgrade-Aquatic, Curiosities!, Autumnity
     modCompileOnly("curse.maven:valhelsia-core-416935:6296775") // Valhelsia Structure, Valhelsia Furniture
 
     //+ OTHER MAVENs
@@ -104,7 +104,6 @@ dependencies {
 
     //- ONLY FOR TESTING - can be commented out or enabled
 //    modRuntimeOnly("curse.maven:beautiful-campfires-1085950:6162194")
-    modRuntimeOnly("curse.maven:the-block-box-1199971:8089815")
 //    modRuntimeOnly("curse.maven:camp-chair-531744:4579679") //!! 1.20.1
 //    modRuntimeOnly("curse.maven:dawn-of-time-312359:7029195") // Fusion-Connected-Texture //@ Use Local mods blc Distribution is not allowed
 //    modRuntimeOnly("curse.maven:exlines-bark-carpets-527296:4094399") //!! 1.20.1
@@ -112,7 +111,7 @@ dependencies {
 //    modRuntimeOnly("curse.maven:mighty-mail-902986:6542124")
 //    modRuntimeOnly("curse.maven:missing-wilds-622590:6302230")
 //    modRuntimeOnly("curse.maven:more-beautiful-torches-860325:5609745") // MonoLib
-//    modRuntimeOnly("curse.maven:more-chest-variants-lieonlion-858032:5862569") // Quad - LieOnLion
+//    modRuntimeOnly("curse.maven:more-chest-variants-lieonlion-858032:7310871") // Quad - LieOnLion
 //    modRuntimeOnly("curse.maven:refurbished-furniture-897116:6272849") // Framework
 //    modRuntimeOnly("curse.maven:variant-vanilla-blocks-866509:4997060") //v1.3.6 //@ 1.20.1-NOT_AVAILABLE
 //    modRuntimeOnly("curse.maven:villagersplus-forge-817272:4996995") //!! 1.20.1
@@ -126,7 +125,6 @@ dependencies {
     modCompileOnly("local-blocks_plus:Blocks+1.21.1-1.8")
     modCompileOnly("local-shutter-neoforge:shutter-2.1.6-neoforge-1.21.1")
     modCompileOnly("local-buildersdelight-neoforge:BuildersDelight-1.20.1-v.1.3")
-    modCompileOnly("curse.maven:the-block-box-1199971:8089815")
     //modCompileOnly("local-giacomos_bookshelf-neoforge:giacomos_bookshelf-1.20.1-1.3.9") // WIP
 
     // MACAW's
@@ -145,7 +143,7 @@ dependencies {
     modCompileOnly("curse.maven:absent-by-design-305840:8030393")
     modCompileOnly("curse.maven:beautify-decorate-633252:5947973")
     modCompileOnly("curse.maven:bibliocraft-legacy-1122260:7740866")
-    modImplementation("maven.modrinth:boatload:6.1.2")
+    modCompileOnly("maven.modrinth:boatload:6.1.2")
     modCompileOnly("curse.maven:buildersaddition-389697:8155184")
     modCompileOnly("curse.maven:curiosities-syndicate-1489190:7893051") // Blueprint
     modCompileOnly("curse.maven:decoration-delight-687475:5563942") //!! 1.20.1
@@ -161,6 +159,7 @@ dependencies {
     modCompileOnly("curse.maven:premium-wood-353515:3905203") //!! 1.20.1
     modCompileOnly("curse.maven:productivebees-377897:8022994") // WIP
     modCompileOnly("curse.maven:redeco-897377:6223817") //!! 1.20.1
+    modCompileOnly("curse.maven:the-block-box-1199971:8089815")
     modCompileOnly("curse.maven:table-top-craft-fabric-467136:5318681") //!! 1.20.1
     modCompileOnly("curse.maven:the-graveyard-forge-531188:5114579") //!! 1.20.1
     modCompileOnly("curse.maven:the-twilight-forest-227639:7797302")
@@ -221,7 +220,7 @@ dependencies {
 //    modRuntimeOnly("curse.maven:strata-forge-edition-387296:4989643") // STONE-TYPES //!! 1.20.1
 //    modRuntimeOnly("curse.maven:endless-biomes-667688:5109705") //!! 1.20.1
 //    modRuntimeOnly("curse.maven:blue-skies-312918:5010316") // structure-gel-api //!! 1.20.1
-    modRuntimeOnly("curse.maven:biomes-o-plenty-220318:7251965") // Terrablender, GlitchCore
+//    modRuntimeOnly("curse.maven:biomes-o-plenty-220318:7251965") // Terrablender, GlitchCore
 //    modRuntimeOnly("maven.modrinth:gardens-of-the-dead:YfbXE0Lc")
 //    modRuntimeOnly("curse.maven:upgrade-aquatic-326895:6969604") // Blueprint
 //    modRuntimeOnly("curse.maven:autumnity-365045:7118591") // Blueprint
