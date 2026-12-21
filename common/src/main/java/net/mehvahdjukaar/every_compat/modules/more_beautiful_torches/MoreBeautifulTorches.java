@@ -20,25 +20,25 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 ///SUPPORT: v3.1.1+
 public class MoreBeautifulTorches extends SimpleModule {
 
-    public final SimpleEntrySet<WoodType, Block> log_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> log_torch_wall,
                                                  log_torch;
-    public final SimpleEntrySet<WoodType, Block> log_soul_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> log_soul_torch_wall,
                                                  log_soul_torch;
-    public final SimpleEntrySet<WoodType, Block> log_redstone_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> log_redstone_torch_wall,
                                                  log_redstone_torch;
 
-    public final SimpleEntrySet<WoodType, Block> planks_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> planks_torch_wall,
                                                  planks_torch;
-    public final SimpleEntrySet<WoodType, Block> planks_soul_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> planks_soul_torch_wall,
                                                  planks_soul_torch;
-    public final SimpleEntrySet<WoodType, Block> planks_redstone_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> planks_redstone_torch_wall,
                                                  planks_redstone_torch;
 
-    public final SimpleEntrySet<WoodType, Block> stripped_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> stripped_torch_wall,
                                                  stripped_torch;
-    public final SimpleEntrySet<WoodType, Block> stripped_soul_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> stripped_soul_torch_wall,
                                                  stripped_soul_torch;
-    public final SimpleEntrySet<WoodType, Block> stripped_redstone_wall_torch,
+    public final SimpleEntrySet<WoodType, Block> stripped_redstone_torch_wall,
                                                  stripped_redstone_torch;
 
 
@@ -48,8 +48,8 @@ public class MoreBeautifulTorches extends SimpleModule {
                 ? modRes("goldenfoods_tab")
                 : modRes("morebeautifultorches_tab");
 
-        log_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_wall_torch",
-                        getModBlock("oak_log_wall_torch"), () -> VanillaWoodTypes.OAK,
+        log_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_torch_wall",
+                        getModBlock("oak_log_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.WALL_TORCH), ParticleTypes.FLAME)
                 )
                 .addTextureM(modRes("block/oak_log_torch"), EveryCompat.res("block/common_torch_m"))
@@ -58,7 +58,7 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(log_wall_torch);
+        this.addEntry(log_torch_wall);
 
         log_torch = SimpleEntrySet.builder(WoodType.class, "log_torch",
                         getModBlock("oak_log_torch"), () -> VanillaWoodTypes.OAK,
@@ -68,13 +68,13 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_wall_torch.blocks.get(w), p, Direction.DOWN))
+                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_torch_wall.blocks.get(w), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(log_torch);
 
-        log_soul_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_soul_wall_torch",
-                        getModBlock("oak_log_soul_wall_torch"), () -> VanillaWoodTypes.OAK,
+        log_soul_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_soul_torch_wall",
+                        getModBlock("oak_log_soul_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_WALL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
                 .setRenderType(RenderLayer.CUTOUT)
@@ -83,23 +83,23 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noTab()
                 .noItem()
                 .build();
-        this.addEntry(log_soul_wall_torch);
+        this.addEntry(log_soul_torch_wall);
 
         log_soul_torch = SimpleEntrySet.builder(WoodType.class, "log_soul_torch",
                         getModBlock("oak_log_soul_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
-                //TEXTURES: soul_wall_torch
+                //TEXTURES: soul_torch_wall
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_soul_wall_torch.blocks.get(w), p, Direction.DOWN))
+                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_soul_torch_wall.blocks.get(w), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(log_soul_torch);
 
-        log_redstone_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_redstone_wall_torch",
-                        getModBlock("oak_log_redstone_wall_torch"), () -> VanillaWoodTypes.OAK,
+        log_redstone_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_redstone_torch_wall",
+                        getModBlock("oak_log_redstone_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneWallTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_WALL_TORCH))
                 )
                 .addTextureM(modRes("block/oak_log_redstone_torch"), EveryCompat.res("block/common_redstone_torch_m"))
@@ -108,23 +108,23 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(log_redstone_wall_torch);
+        this.addEntry(log_redstone_torch_wall);
 
         log_redstone_torch = SimpleEntrySet.builder(WoodType.class, "log_redstone_torch",
                         getModBlock("oak_log_redstone_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_TORCH))
                 )
-                //TEXTURES: redstone_wall_torch
+                //TEXTURES: redstone_torch_wall
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_redstone_wall_torch.blocks.get(w), p, Direction.DOWN))
+                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, log_redstone_torch_wall.blocks.get(w), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(log_redstone_torch);
 
 //!!--PLANKS--
-        planks_wall_torch = SimpleEntrySet.builder(WoodType.class, "planks_wall_torch",
-                        getModBlock("oak_planks_wall_torch"), () -> VanillaWoodTypes.OAK,
+        planks_torch_wall = SimpleEntrySet.builder(WoodType.class, "planks_torch_wall",
+                        getModBlock("oak_planks_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.WALL_TORCH), ParticleTypes.FLAME)
                 )
                 .addTextureM(modRes("block/oak_planks_torch"), EveryCompat.res("block/common_torch_m"))
@@ -133,23 +133,23 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(planks_wall_torch);
+        this.addEntry(planks_torch_wall);
 
         planks_torch = SimpleEntrySet.builder(WoodType.class, "planks_torch",
                         getModBlock("oak_planks_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH), ParticleTypes.FLAME)
                 )
-                //TEXTURES: planks_wall_torch
+                //TEXTURES: planks_torch_wall
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, planks_wall_torch.blocks.get(s), p, Direction.DOWN))
+                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, planks_torch_wall.blocks.get(s), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(planks_torch);
 
-        planks_soul_wall_torch = SimpleEntrySet.builder(WoodType.class, "planks_soul_wall_torch",
-                        getModBlock("oak_planks_soul_wall_torch"), () -> VanillaWoodTypes.OAK,
+        planks_soul_torch_wall = SimpleEntrySet.builder(WoodType.class, "planks_soul_torch_wall",
+                        getModBlock("oak_planks_soul_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_WALL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
                 .addTextureM(modRes("block/oak_planks_soul_torch"), EveryCompat.res("block/common_torch_m"))
@@ -158,23 +158,23 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(planks_soul_wall_torch);
+        this.addEntry(planks_soul_torch_wall);
 
         planks_soul_torch = SimpleEntrySet.builder(WoodType.class, "planks_soul_torch",
                         getModBlock("oak_planks_soul_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
-                //TEXTURES: planks_soul_wall_torch
+                //TEXTURES: planks_soul_torch_wall
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, planks_soul_wall_torch.blocks.get(s), p, Direction.DOWN))
+                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, planks_soul_torch_wall.blocks.get(s), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(planks_soul_torch);
 
-        planks_redstone_wall_torch = SimpleEntrySet.builder(WoodType.class, "planks_redstone_wall_torch",
-                        getModBlock("oak_planks_redstone_wall_torch"), () -> VanillaWoodTypes.OAK,
+        planks_redstone_torch_wall = SimpleEntrySet.builder(WoodType.class, "planks_redstone_torch_wall",
+                        getModBlock("oak_planks_redstone_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneWallTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_WALL_TORCH))
                 )
                 .addTextureM(modRes("block/oak_planks_redstone_torch"), EveryCompat.res("block/common_redstone_torch_m"))
@@ -183,23 +183,23 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(planks_redstone_wall_torch);
+        this.addEntry(planks_redstone_torch_wall);
 
         planks_redstone_torch = SimpleEntrySet.builder(WoodType.class, "planks_redstone_torch",
                         getModBlock("oak_planks_redstone_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_TORCH))
                 )
-                //TEXTURES: planks_redstone_wall_torch
+                //TEXTURES: planks_redstone_torch_wall
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, planks_redstone_wall_torch.blocks.get(w), p, Direction.DOWN))
+                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, planks_redstone_torch_wall.blocks.get(w), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(planks_redstone_torch);
 
 //!!--STRIPPED-LOG--
-        stripped_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_wall_torch", "stripped",
-                        getModBlock("stripped_oak_log_wall_torch"), () -> VanillaWoodTypes.OAK,
+        stripped_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_torch_wall", "stripped",
+                        getModBlock("stripped_oak_log_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.WALL_TORCH), ParticleTypes.FLAME)
                 )
                 .requiresChildren("stripped_log") //REASON: textures
@@ -210,24 +210,24 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(stripped_wall_torch);
+        this.addEntry(stripped_torch_wall);
 
         stripped_torch = SimpleEntrySet.builder(WoodType.class, "log_torch", "stripped",
                         getModBlock("stripped_oak_log_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH), ParticleTypes.FLAME)
                 )
-                //TEXTURES: stripped_wall_torch
+                //TEXTURES: stripped_torch_wall
                 .requiresChildren("stripped_log") //REASON: recipes
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, stripped_wall_torch.blocks.get(s), p, Direction.DOWN))
+                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, stripped_torch_wall.blocks.get(s), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(stripped_torch);
 
-        stripped_soul_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_soul_wall_torch", "stripped",
-                        getModBlock("stripped_oak_log_soul_wall_torch"), () -> VanillaWoodTypes.OAK,
+        stripped_soul_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_soul_torch_wall", "stripped",
+                        getModBlock("stripped_oak_log_soul_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new WallTorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_WALL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
                 .requiresChildren("stripped_log") //REASON: textures
@@ -238,24 +238,24 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(stripped_soul_wall_torch);
+        this.addEntry(stripped_soul_torch_wall);
 
         stripped_soul_torch = SimpleEntrySet.builder(WoodType.class, "log_soul_torch", "stripped",
                         getModBlock("stripped_oak_log_soul_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new TorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_TORCH), ParticleTypes.SOUL_FIRE_FLAME)
                 )
-                //TEXTURES: stripped_soul_wall_torch
+                //TEXTURES: stripped_soul_torch_wall
                 .requiresChildren("stripped_log") //REASON: recipes
                 .addTag(new ResourceLocation("dangerclose:torch_burn_danger"), Registries.BLOCK)
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, stripped_soul_wall_torch.blocks.get(s), p, Direction.DOWN))
+                .addCustomItem((s, b, p) -> new StandingAndWallBlockItem(b, stripped_soul_torch_wall.blocks.get(s), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(stripped_soul_torch);
 
-        stripped_redstone_wall_torch = SimpleEntrySet.builder(WoodType.class, "log_redstone_wall_torch", "stripped",
-                        getModBlock("stripped_oak_log_redstone_wall_torch"), () -> VanillaWoodTypes.OAK,
+        stripped_redstone_torch_wall = SimpleEntrySet.builder(WoodType.class, "log_redstone_torch_wall", "stripped",
+                        getModBlock("stripped_oak_log_redstone_torch_wall"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneWallTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_WALL_TORCH))
                 )
                 .requiresChildren("stripped_log") //REASON: textures
@@ -267,17 +267,17 @@ public class MoreBeautifulTorches extends SimpleModule {
                 .noItem()
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
-        this.addEntry(stripped_redstone_wall_torch);
+        this.addEntry(stripped_redstone_torch_wall);
 
         stripped_redstone_torch = SimpleEntrySet.builder(WoodType.class, "log_redstone_torch", "stripped",
                         getModBlock("stripped_oak_log_redstone_torch"), () -> VanillaWoodTypes.OAK,
                         woodType -> new RedstoneTorchBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_TORCH))
                 )
-                //TEXTURES: stripped_redstone_wall_torch
+                //TEXTURES: stripped_redstone_torch_wall
                 .requiresChildren("stripped_log") //REASON: recipes
                 .setTabKey(tab)
                 .defaultRecipe()
-                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, stripped_redstone_wall_torch.blocks.get(w), p, Direction.DOWN))
+                .addCustomItem((w, b, p) -> new StandingAndWallBlockItem(b, stripped_redstone_torch_wall.blocks.get(w), p, Direction.DOWN))
                 .setRenderType(RenderLayer.CUTOUT)
                 .build();
         this.addEntry(stripped_redstone_torch);
