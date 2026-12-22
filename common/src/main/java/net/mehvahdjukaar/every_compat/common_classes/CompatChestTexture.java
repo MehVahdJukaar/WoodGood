@@ -135,6 +135,7 @@ public class CompatChestTexture {
             Respriter respriterNormal = (mask == null) ? Respriter.of(texture) : Respriter.masked(texture, mask);
             Respriter respriterOverlay = Respriter.of(overlay);
 
+            // ──────────────────────── Create ResourceLocation ────────────────────────
             String path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + normalSuffix;
             String trapped_path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + trappedSuffix;
             if (normalRLoc.toString().contains("left")) {
@@ -145,6 +146,7 @@ public class CompatChestTexture {
                 trapped_path += "_right";
             }
 
+            // ────────────────────────── Get Plank's Texture ──────────────────────────
             try (TextureImage plankTexture = TextureImage.open(manager,
                     RPUtils.findFirstBlockTextureLocation(manager, wood.planks))) {
 
@@ -188,13 +190,13 @@ public class CompatChestTexture {
 
                 List<Palette> overlayPalette = Palette.fromAnimatedImage(overlay);
 
-                // Generating textures
-                ResourceLocation res = EveryCompat.res(path);
-                if (!sink.alreadyHasTextureAtLocation(manager, res)) {
+                // ──────────────────────── Generating Textures ────────────────────────
+                ResourceLocation normalRes = EveryCompat.res(path);
+                if (!sink.alreadyHasTextureAtLocation(manager, normalRes)) {
                     ResourceLocation trappedRes = EveryCompat.res(trapped_path);
 
                     createChestTextures(respriterNormal, respriterOverlay, plankTexture.getMcMeta(),
-                            plankPalette, overlayPalette, res, trappedRes, trapOverlay, wood, sink);
+                            plankPalette, overlayPalette, normalRes, trappedRes, trapOverlay, wood, sink);
                 }
 
             } catch (Exception ex) {
