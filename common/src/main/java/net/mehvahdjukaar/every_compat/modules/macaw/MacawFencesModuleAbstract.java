@@ -4,6 +4,7 @@ import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
 import net.mehvahdjukaar.every_compat.misc.CompatSpritesHelper;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.leaves.LeavesType;
 import net.mehvahdjukaar.moonlight.api.set.leaves.VanillaLeavesTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
@@ -22,12 +23,15 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
             horseFences,
             wiredFences,
             pyramidGates,
-            highleyGates;
+            highleyGates,
+            curvedGate;
     public final SimpleEntrySet<LeavesType, Block> hedges;
 
     public MacawFencesModuleAbstract(String modId) {
         super(modId, "mcf");
-        ResourceLocation tab = getTabKey();
+        ResourceLocation tab = (PlatHelper.getPlatform().isFabric())
+                ? modRes("fencesgroup")
+                : modRes("fenceitemgroup");
 
         picketFences = SimpleEntrySet.builder(WoodType.class, "picket_fence",
                         getModBlock("oak_picket_fence"), () -> VanillaWoodTypes.OAK,
@@ -121,6 +125,27 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 .build();
         this.addEntry(highleyGates);
 
+        curvedGate = SimpleEntrySet.builder(WoodType.class, "curved_gate",
+                        getModBlock("oak_curved_gate"), () -> VanillaWoodTypes.OAK,
+                        this::newDoubleGate
+                )
+                //TEXTURES: log, planks
+                .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("curved_double_gates"))
+//                .addTag(BlockTags.FENCES, Registries.BLOCK)
+//                .addTag(BlockTags.WOODEN_FENCES, Registries.BLOCK)
+//                .addTag(BlockTags.WALLS, Registries.BLOCK)
+//                .addTag(commonTag("fences/wooden"))
+//                .addTag(commonTag("fences"))
+                .setTabKey(tab)
+                .defaultRecipe()
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludedWoodTypes() //REASON: look at its Javadoc for the reason
+                .build();
+        this.addEntry(curvedGate);
+
         hedges = SimpleEntrySet.builder(LeavesType.class, "hedge",
                         getModBlock("oak_hedge"), () -> VanillaLeavesTypes.OAK,
                         this::newFenceHitbox
@@ -144,11 +169,10 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
         this.addEntry(hedges);
     }
 
-    public abstract ResourceLocation getTabKey();
-
     public abstract Block newFenceBlock(WoodType woodType);
     public abstract Block newFenceGateBlock(WoodType woodType);
     public abstract Block newWiredFence(WoodType woodType);
+    public abstract Block newDoubleGate(WoodType woodType);
     public abstract Block newFenceHitbox(LeavesType leavesType);
 
 }
