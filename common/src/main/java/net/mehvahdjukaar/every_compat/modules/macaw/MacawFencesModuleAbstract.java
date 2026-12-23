@@ -15,6 +15,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
 
+import static net.mehvahdjukaar.every_compat.misc.UtilityTag.platformTag;
+
 ///SUPPORT v1.2.1+
 public abstract class MacawFencesModuleAbstract extends SimpleModule {
 
@@ -54,8 +56,11 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 )
                 //TEXTURES: log, planks
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(BlockTags.WOODEN_FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("stockade_fences"), Registries.BLOCK)
+                .addTag(platformTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(platformTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTabKey(tab)
                 .defaultRecipe()
                 .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
@@ -70,8 +75,10 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 .requiresChildren("stripped_log") //REASON: textures
                 //TEXTURES: log, stripped_log (inventory), planks (inventory)
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("horse_fences"))
+                .addTag(platformTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(platformTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTabKey(tab)
                 .defaultRecipe()
                 .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
@@ -85,8 +92,10 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 )
                 //TEXTURES: log
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.BLOCK)
-                .addTag(BlockTags.FENCES, Registries.ITEM)
+                .addTag(BlockTags.FENCES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("wired_fences"))
+                .addTag(platformTag("fences/wooden"), Registries.BLOCK, Registries.ITEM)
+                .addTag(platformTag("fences"), Registries.BLOCK, Registries.ITEM)
                 .setTabKey(tab)
                 .defaultRecipe()
                 .setRenderType(RenderLayer.CUTOUT)
@@ -102,7 +111,8 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 //TEXTURES: log, planks
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
-                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("pyramid_gates"))
                 .setTabKey(tab)
                 .defaultRecipe()
                 .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
@@ -118,6 +128,8 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 .addTag(BlockTags.FENCE_GATES, Registries.BLOCK)
                 .addTag(BlockTags.UNSTABLE_BOTTOM_CENTER, Registries.BLOCK)
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
+                .addTag(BlockTags.FENCE_GATES, Registries.BLOCK, Registries.ITEM)
+                .addTag(modRes("highley_gates"))
                 .setTabKey(tab)
                 .defaultRecipe()
                 .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
@@ -162,9 +174,8 @@ public abstract class MacawFencesModuleAbstract extends SimpleModule {
                 .addModelTransform(m -> m.replaceWithTextureFromChild("mcwfences:block/oak_leaves",
                         "leaves", CompatSpritesHelper.LOOKS_LIKE_LEAF_TEXTURE))
                 .setRenderType(RenderLayer.CUTOUT_MIPPED)
-                .copyParentDrop() //REASON: ensure blocks's dropping when Diagonal Fences is installed
-                //REASON: Below have no leave texture
-                .excludeBlockTypes("regions_unexplored", "flowering")
+                .copyParentDrop() //REASON: ensure block's dropping when Diagonal Fences is installed
+                .excludeBlockTypes("regions_unexplored:flowering") //REASON: Below have no leave texture
                 .build();
         this.addEntry(hedges);
     }
