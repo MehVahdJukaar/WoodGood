@@ -476,9 +476,22 @@ public abstract class AbstractSimpleEntrySet<T extends BlockType, B extends Bloc
                     .noAnimation());
         }
 
+        public BL addNonAnimatedTexture(ResourceLocation textureLocation, PaletteStrategy palette) {
+            return addTexture(TextureInfo.of(textureLocation)
+                    .setPalette(palette)
+                    .noAnimation());
+        }
+
         public BL addNonAnimatedTextureM(ResourceLocation textureLocation, ResourceLocation maskLocation) {
             return addTexture(TextureInfo.of(textureLocation)
                     .mask(maskLocation)
+                    .noAnimation());
+        }
+
+        public BL addNonAnimatedTextureM(ResourceLocation textureLocation, ResourceLocation maskLocation, PaletteStrategy palette) {
+            return addTexture(TextureInfo.of(textureLocation)
+                    .mask(maskLocation)
+                    .setPalette(palette)
                     .noAnimation());
         }
 
