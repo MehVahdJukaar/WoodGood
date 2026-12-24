@@ -110,7 +110,7 @@
 | Quark (243121)                                  |   🟩   |
 | Re: Deco (377897)                               |   🟩   |
 | Smidgeon O' Bliss (FORGE) (1288021)             |   🟩   |
-| Timber Frame (606011)                           |   🟩   |
+| Timber Frame (606011)                           |   🟠   |
 | Top Table Craft (FORGE) (467136)                |   🟩   |
 | Tropicraft (254794)                             |   🟩   |
 | Ultimate Car Mod (267458)                       |   🟩   |
