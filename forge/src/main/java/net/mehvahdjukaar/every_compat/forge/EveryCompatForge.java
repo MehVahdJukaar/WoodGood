@@ -39,7 +39,6 @@ import net.mehvahdjukaar.every_compat.modules.forge.redeco.ReDecoModule;
 import net.mehvahdjukaar.every_compat.modules.forge.regions_unexplored.RegionsUnexploredModule;
 import net.mehvahdjukaar.every_compat.modules.forge.smidgeon_o_bliss.SmidgeonOBlissModule;
 import net.mehvahdjukaar.every_compat.modules.forge.storage_delight.StorageDelightModule;
-import net.mehvahdjukaar.every_compat.modules.forge.timber_frames.TimberFramesModule;
 import net.mehvahdjukaar.every_compat.modules.forge.tropicraft.TropicraftModule;
 import net.mehvahdjukaar.every_compat.modules.forge.twilightforest.TwilightForestModule;
 import net.mehvahdjukaar.every_compat.modules.forge.ultimate_car.UltimateCarModule;
@@ -161,11 +160,6 @@ public class EveryCompatForge extends EveryCompatCommon {
             addIfLoaded("youkaishomecoming", () -> YoukaisHomecomingModule::new);
 
             if (PlatHelper.isModLoaded("mcwdoors")) addIfLoaded("dramaticdoors", () -> DramaticDoorsMacawModule::new);
-
-            // REMOVE this later as timber_frame is not needed beacuse it has internal code that support WoodType
-            if (PlatHelper.isModLoaded("timber_frames") && !Objects.requireNonNull(PlatHelper.getModVersion("timber_frames")).matches("3[.\\d]{4}.*")) {
-                addIfLoaded("timber_frames", () -> TimberFramesModule::new);
-            }
 
             // MrCrayFish's Furntiure Mod is merged into Nosiphus's Furniture Mod - See #1324 for more detail
             if (PlatHelper.isModLoaded("cfm") && Objects.requireNonNull(PlatHelper.getModVersion("cfm")).matches("7.0.0-pre36")) {

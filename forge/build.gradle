@@ -135,7 +135,7 @@ dependencies {
 //    modRuntimeOnly("curse.maven:lodestone-616457:5712854") // Malum
     modRuntimeOnly("curse.maven:citadel-331936:6702068") // v2.6.2 | Alex's Cave, Rats
 //    modRuntimeOnly("curse.maven:structure-gel-api-378802:5188368") // Blue-Skies
-//    modRuntimeOnly("curse.maven:patchouli-306770:6164575") // v84.1 | TFC, Timber-Frames
+//    modRuntimeOnly("curse.maven:patchouli-306770:6164575") // v84.1 | TFC
 //    modRuntimeOnly("curse.maven:monolib-968432:6123976") // v2.0.0 | More-Beautiful-Torches
 //    modRuntimeOnly("curse.maven:brewin-and-chewin-637808:6237884") // Smidgeon-O'-Bliss
 //    modRuntimeOnly("curse.maven:kotlin-for-forge-351264:5402061") // Adorn
@@ -143,7 +143,7 @@ dependencies {
 //    modRuntimeOnly("cy.jdkdigital.productivelib:productivelib-${minecraft_version}-0.0.4") // Don't bother use, idk why it's not working
 
             //- OTHER MAVENS
-//    modRuntimeOnly("maven.modrinth:fusion-connected-textures:1.2.7b-forge-mc${minecraft_version}") // Dawn-Of-Time, Timber-Frame, Rechiseled
+//    modRuntimeOnly("maven.modrinth:fusion-connected-textures:1.2.7b-forge-mc${minecraft_version}") // Dawn-Of-Time, Rechiseled
 //    modRuntimeOnly("maven.modrinth:midnightlib:1.4.2-forge") // Building-But-Better
 //    forgeRuntimeLibrary("com.teamresourceful:bytecodecs:1.0.2") // Chipped, Ad-Astra
 //    forgeRuntimeLibrary("com.teamresourceful:yabn:1.0.3") // Ad-Astra
@@ -240,7 +240,7 @@ dependencies {
     modCompileOnly("curse.maven:nosiphus-furniture-mod-593876:6169762") // MrCrayFish's-Furniture-Mod-(LEGACY)
     modCompileOnly("curse.maven:oreberries-replanted-454062:5138729")
     modCompileOnly("curse.maven:pokecube-aoi-285121:4816899")
-    modCompileOnly("curse.maven:premium-wood-353515:3905203")
+    modCompileOnly("curse.maven:premium-wood-353515:3905203") // 1.19.2
     modCompileOnly("curse.maven:productivebees-377897:5566102") //v12.6.0 | WIP
     modCompileOnly("curse.maven:quark-243121:6427817") // Zeta - IMPORTANT: modRuntimeOnly mustn't be set blc it causes issue in production
     modCompileOnly("curse.maven:redeco-897377:5603009")
@@ -250,7 +250,6 @@ dependencies {
     modCompileOnly("curse.maven:storage-delight-forge-979761:6696771")
     modCompileOnly("curse.maven:the-graveyard-forge-531188:4025847")
     modCompileOnly("curse.maven:the-twilight-forest-227639:5468648")
-    modCompileOnly("curse.maven:timber-frames-606011:5372390")
     modCompileOnly("curse.maven:tropicraft-254794:4811116") // Registrate
     modCompileOnly("curse.maven:ultimate-car-mod-267458:5982592")
     modCompileOnly("curse.maven:unusual-furniture-1278034:6895574")
