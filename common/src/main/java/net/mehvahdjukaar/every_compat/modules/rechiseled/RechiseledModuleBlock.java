@@ -54,7 +54,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_beams"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_beams"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_beams"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -108,7 +108,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_brick_paving"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_brick_paving"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_brick_paving"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -134,7 +134,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_bricks"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_bricks"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_bricks"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -160,7 +160,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_crate"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_crate"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_crate"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -186,7 +186,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_diagonal_stripes"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_diagonal_stripes"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_diagonal_stripes"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -212,7 +212,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_diagonal_tiles"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_diagonal_tiles"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_diagonal_tiles"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -238,7 +238,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_dotted"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_dotted"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_dotted"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -264,7 +264,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_flooring"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_flooring"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_flooring"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -290,7 +290,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_large_tiles"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_large_tiles"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_large_tiles"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -316,7 +316,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_pattern"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_pattern"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_pattern"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -342,7 +342,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_rotated_bricks"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_rotated_bricks"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_rotated_bricks"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -368,7 +368,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_small_bricks"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_small_bricks"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_small_bricks"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -394,7 +394,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_small_tiles"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_small_tiles"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_small_tiles"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -420,7 +420,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_squares"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_squares"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_squares"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -446,7 +446,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_tiles"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_tiles"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_tiles"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -472,7 +472,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_wavy"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_wavy"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_wavy"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -498,7 +498,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_woven"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_woven"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_woven"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
@@ -525,7 +525,7 @@ public class RechiseledModuleBlock extends RechiseledModuleAbstract {
                         getModBlock("oak_planks_mosaic"), () -> VanillaWoodTypes.OAK,
                         type -> new RechiseledBlock(false, Utils.copyPropertySafe(type.planks))
                 )
-                .addTexture(modRes("block/oak_planks_mosaic"))
+                .addNonAnimatedTexture(modRes("block/oak_planks_mosaic"))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
                 .setTabKey(tab)
                 .build();
