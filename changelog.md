@@ -12,6 +12,20 @@
 |                                                                                                                                   |
 
 ---
+## v2.9.32
+
+### CHANGES:
+- **Every Compat** (C): Added new methods
+- **Rechiseled** (C): Changed texture generation to add normal textures instead of animated textures
+
+### LANG:
+- **EN_US**: Added curved_gate's lang from **Macaw's Fences & Walls** - [#1382](https://github.com/MehVahdJukaar/WoodGood/issues/1382)
+
+### REMOVED:
+- **Timber Frames** (FG): No longer needed. Use **Timber-Frames v3.0.0**, it will support variant WoodTypes
+
+---
+
 ## v2.9.31
 
 ### CHANGES
@@ -92,7 +106,7 @@
   - Improved Texture Generation for Chests: Corrected Chests' texture from being too dark - [#1313](https://github.com/MehVahdJukaar/WoodGood/issues/1313)
 - **MrCrayFish's Refurbished Furniture** (C): Set some blocks to not have an animated texture - [#1304](https://github.com/MehVahdJukaar/WoodGood/issues/1304)
 - **Regions Unexplored** (TEX): Improved the custom texture generation using `brimwood_planks` - this is related to above, please see **Refurbished Furniture**'s issue for more detail
-- **Timber Frames** (C): Is disabled from v3.0.0 onward and only support older version from v2.0.0 to v2.9.9 - [#1317](https://github.com/MehVahdJukaar/WoodGood/issues/1317)
+- **Timber Frames** (LIMITED): Is disabled from v3.0.0 onward and only support older version from v2.0.0 to v2.9.9 - [#1317](https://github.com/MehVahdJukaar/WoodGood/issues/1317)
 - **Chipped** (C): Improved `POLISHED_OAK_PLANKS`' texture generation to have a better looks - [#1120](https://github.com/MehVahdJukaar/WoodGood/issues/1120)
 
 ### ADDED:
