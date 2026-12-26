@@ -9,6 +9,7 @@
     "client.ModelManagerMixin"
   ],
   "mixins": [
+    "HandcraftedCompatMixin",
     "LootTablesHackMixin"
   ],
   "injectors": {

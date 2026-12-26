@@ -10,6 +10,7 @@ import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.function.Consumer;
 
 import static net.mehvahdjukaar.every_compat.misc.TaskRunnerWithFailureCollection.forEachSafely;
@@ -45,6 +47,8 @@ public class HandcraftedModule extends EveryCompatModule {
     public final SimpleEntrySet<WoodType, Block> shelf;
     public final SimpleEntrySet<WoodType, Block> pillarTrim;
     public final SimpleEntrySet<WoodType, Block> cornerTrim;
+
+    public static final ArrayList<Block> EC_FANCY_BEDS = (PlatHelper.isModLoaded("sleep_tight")) ? new ArrayList<>() : null;
 
     public HandcraftedModule(String modId) {
         super(modId, "hc");
@@ -108,7 +112,7 @@ public class HandcraftedModule extends EveryCompatModule {
                 .build();
         this.addEntry(couch);
 
-        fancy_bed = SimpleEntrySet.builder(WoodType.class, "fancy_bed",
+        var fancyBedBuilder = SimpleEntrySet.builder(WoodType.class, "fancy_bed",
                         getModBlock("oak_fancy_bed"), () -> VanillaWoodTypes.OAK,
                         w -> new FancyBedBlock(Utils.copyPropertySafe(Blocks.WHITE_BED))
                 )
@@ -121,8 +125,9 @@ public class HandcraftedModule extends EveryCompatModule {
                 .setTab(getTab(tab))
                 .addCustomItem((w, b, p) -> new BlockItem(b, p))
                 .defaultRecipe()
-                .copyParentDrop()
-                .build();
+                .copyParentDrop();
+        if (PlatHelper.isModLoaded("sleep_tight")) fancyBedBuilder.addTile(getModTile("sleep_tight:compat_bed"));
+        fancy_bed = fancyBedBuilder.build();
         this.addEntry(fancy_bed);
 
         dining_bench = SimpleEntrySet.builder(WoodType.class, "dining_bench",
@@ -310,7 +315,18 @@ public class HandcraftedModule extends EveryCompatModule {
                 .defaultRecipe()
                 .build();
         this.addEntry(cornerTrim);
+
     }
+
+    @Override
+    public void onModSetup() {
+        super.onModSetup();
+        if (PlatHelper.isModLoaded("sleep_tight")) EC_FANCY_BEDS.addAll(fancy_bed.blocks.values());
+    }
+
+    //      ┌──────────────────────────────────────────────────────────────────────────────┐
+    //      │                              Dynamic Resources                               │
+    //      └──────────────────────────────────────────────────────────────────────────────┘
 
     @Override
     // MODELS

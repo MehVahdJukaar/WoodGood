@@ -175,6 +175,9 @@ dependencies {
 
     modCompileOnly("curse.maven:regions-unexplored-659110:9252522") // Lithostitched
 
+    //+ SPECIAL - For Mixins
+    modCompileOnly("curse.maven:sleep-tight-817564:9434225")
+
     // OTHER MAVENS
     modCompileOnly("maven.modrinth:building-but-better:2.0pre4") // MidnightLib //!! 1.20.1
     modCompileOnly("maven.modrinth:legends-missing-blocks:2.0.0") //

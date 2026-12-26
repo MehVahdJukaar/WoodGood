@@ -151,6 +151,9 @@ dependencies {
 
     modCompileOnly("curse.maven:regions-unexplored-659110:9252520") // Lithostitched, json5
 
+    //+ SPECIAL - For Mixins
+    modCompileOnly("curse.maven:sleep-tight-817564:9434224")
+
     // OTHER MAVENS
     modCompileOnly("maven.modrinth:stylish-stiles:1.1.1-1.21")
     modCompileOnly("maven.modrinth:wilder-wild:4.2.1-mc1.21.1") // Frozen-Lib

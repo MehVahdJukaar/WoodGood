@@ -101,6 +101,9 @@ dependencies {
     modCompileOnly("curse.maven:valhelsia-furniture-694349:6341023")
 //    modCompileOnly("curse.maven:villagersplus-forge-817272:4996995") //!! 1.20.1
 
+    //+ SPECIAL - For Mixins
+    modCompileOnly("curse.maven:sleep-tight-817564:9434225")
+
     //+ OTHER MAVENS
     modCompileOnly("earth.terrarium.chipped:chipped-neoforge-${property("minecraft_version")}:4.0.2") //INCLUDED: Athena, Resourceful-Lib, REQUIRED: +Bytecodecs
 
