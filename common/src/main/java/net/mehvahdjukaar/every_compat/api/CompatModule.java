@@ -5,6 +5,9 @@ import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.mehvahdjukaar.every_compat.ECRegistry;
 import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.dynamicpack.ClientDynamicResourcesHandler;
+import net.mehvahdjukaar.every_compat.modules.rechiseled.RechiseledModuleBlock;
+import net.mehvahdjukaar.every_compat.modules.rechiseled.RechiseledModuleSlab;
+import net.mehvahdjukaar.every_compat.modules.rechiseled.RechiseledModuleStairs;
 import net.mehvahdjukaar.moonlight.api.events.AfterLanguageLoadEvent;
 import net.mehvahdjukaar.moonlight.api.misc.Registrator;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
@@ -42,6 +45,7 @@ public abstract class CompatModule {
     protected String blockType = "";
 
     private String extendedName = "";
+    private String providerId = "";
 
     //EC or addon namespace
     private final String myNamespace;
@@ -113,6 +117,7 @@ public abstract class CompatModule {
     /// Adding extra info to {@link CompatModule#toString()}
     /// <br>
     /// return ModuleName's blockType
+    /// @deprecated use {@link CompatModule#extendModuleName(String)}
     /// @param blockType "Log", "Planks", "Leaves" can be used
     @Deprecated(forRemoval = true)
     ///@deprecated use {@link CompatModule#extendModuleName(String)}
@@ -120,13 +125,43 @@ public abstract class CompatModule {
         extendModuleName("'s " + blockType);
     }
 
-    /// Adding extra info to {@link CompatModule#toString()}
-    ///<br>return "Module's Name" or "Module Name"
-    ///@param name The parameter are
-    ///            <br>* "'s Name"
-    ///            <br>* " Name" with a space
+    /// Appends descriptive context (like a sub-module suffix) to the module's name
+    /// to prevent identical, duplicate lines in the startup and registration logs.
+    /// <br>
+    /// A good example is RechiseledModule using extendModuleName below:
+    /// <ul>
+    ///  <li>{@link RechiseledModuleBlock}</li>
+    ///  <li>{@link RechiseledModuleSlab}</li>
+    ///  <li>{@link RechiseledModuleStairs}</li>
+    /// </ul>
+    /// <br>
+    /// The log Output: module[ ModName + extendedName @ myNamespace ]<br>
+    /// Example output: module[ Rechiseled's Stairs @ everycomp ]
+    /// @param name The suffix string to append. Examples include:
+    ///             <ul>
+    ///               <li>{@code "'s Stairs"} (return "Rechiseled's Stairs")</li>
+    ///               <li>{@code "-Slabs"} (return "Rechiseled-Slabs")</li>
+    ///               <li>{@code " General"} (return "Rechiseled General". NOTE: it has a space)</li>
+    ///             </ul>
     public void extendModuleName(String name) {
         this.extendedName = name;
+    }
+
+    /** Clarify the actual providing mod in crash reports.<br><br>
+     *
+     * If a built-in module (like Beautify) crashes, the default report might just say "Every Compat".
+     * Another good example is: Create Fly (Fabric) and Create (Neoforge).<br>
+     *
+     * This makes it hard for users to find the right fork/port on CurseForge (e.g., Refabricated vs. Refoxed).<br><br>
+     * Setting the specific provider ID ensures crash logs point users to the correct mod for bug reporting.
+     * @param displayName Require the full Mod-Name
+     **/
+    public void setProviderId(String displayName) {
+        this.providerId = displayName;
+    }
+
+    public String getProviderId() {
+        return providerId;
     }
 
     @Override
