@@ -6,6 +6,7 @@ import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigBuilder;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigSpec;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigType;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 //loaded after registry
@@ -14,6 +15,7 @@ public class ECConfigs {
     public static ConfigSpec SPEC;
     public static ConfigSpec CLIENT_SPED;
 
+    // ────────────────────────────────────────── Server ───────────────────────────────────────────
     public static final Supplier<Boolean> TAB_ENABLED;
     public static final Supplier<Boolean> TAB_ITEM_SEARCH_ENABLED;
     public static final Supplier<Boolean> NO_MOD_CREATIVE_TAB;
@@ -24,21 +26,47 @@ public class ECConfigs {
     public static final Supplier<Boolean> MOD_TOOPTIP;
     public static final Supplier<Boolean> TOOLTIPS_ADVANCED;
     public static final Supplier<Boolean> GENERATE_DYNAMIC_SERVER;
-    public static final Supplier<Boolean> GENERATE_DYNAMIC_CLIENT;
     public static final Supplier<Boolean> GENERATE_BLOCKTYPE_TAGS;
+
+    // ────────────────────────────────────────── Client ───────────────────────────────────────────
+    public static final Supplier<Boolean> GENERATE_DYNAMIC_CLIENT;
+    public static final Supplier<List<String>> NO_ANIMATED_WOODTYPES;
+    public static final Supplier<List<String>> NO_ANIMATED_BLOCKTYPES;
 
     static {
 
-        if(PlatHelper.getPhysicalSide().isClient()) {
+        if (PlatHelper.getPhysicalSide().isClient()) {
             ConfigBuilder builder = ConfigBuilder.create(EveryCompat.MOD_ID, ConfigType.CLIENT);
             builder.push("general");
             GENERATE_DYNAMIC_CLIENT = builder.comment("Enables the generation of dynamic assets. This is required for the mod to work properly. Turn off if you chose to add all the generated assets via datapack manually. This can speedup boot times for modpacks. Note that the generated assets will depend on loaded datapacks")
                     .define("generate_dynamic_assets", true);
+            String WoodTypeMessage = """
+                    ┌──────────────────────────────────────────────────────────────────────────────┐
+                    │  Ensure WoodType's supported chests to have non-animated texture generated   │
+                    └──────────────────────────────────────────────────────────────────────────────┘
+                    EXAMPLE: no_animated_texture_for_chest = [
+                        "forestry:.*fireproof.*",\t\tCOMMENT: .* is an RegEx, it exclude all of WoodType containing "fireproof" from Forestry
+                        "biomesoplenty:.*",\t\t\tCOMMENT: .* is an RegEx, it exclude all of WoodType from Wood Mod for any Module
+                        "biomesoplenty:redwood"\t\tCOMMENT: exclude redwood from Wood Mod for any module
+                    ]
+                    NOTE: RegEx is Regular Expression
+                """;
+            NO_ANIMATED_WOODTYPES = builder.comment(WoodTypeMessage).define("no_animated_texture_for_chest", List.of());
+            String message = """
+                 ┌──────────────────────────────────────────────────────────────────────────────┐
+                 │             This APPLIED to Wood Good, Stone Zone, & Gems Realm              │
+                 └──────────────────────────────────────────────────────────────────────────────┘
+                 \nEnsure All of BlockType's supported-blocks to have non-animated texture generated.
+                 You can use the same EXAMPLE (above) for reference
+                """;
+            NO_ANIMATED_BLOCKTYPES = builder.comment(message).define("no_animated_textures", List.of());
             builder.pop();
             CLIENT_SPED = builder.buildAndRegister();
             CLIENT_SPED.loadFromFile(); //manually load early
-        }else{
+        } else {
             GENERATE_DYNAMIC_CLIENT = () -> false;
+            NO_ANIMATED_WOODTYPES = List::of;
+            NO_ANIMATED_BLOCKTYPES = List::of;
         }
 
         ConfigBuilder builder = ConfigBuilder.create(EveryCompat.MOD_ID, ConfigType.COMMON);

@@ -4,6 +4,7 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.TextureInfo;
+import net.mehvahdjukaar.every_compat.configs.ECConfigs;
 import net.mehvahdjukaar.moonlight.api.resources.BlockTypeResTransformer;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
 import net.mehvahdjukaar.moonlight.api.resources.textures.Palette;
@@ -252,8 +253,9 @@ public class TextureGenHelper {
     @SuppressWarnings("DataFlowIssue")
     private static <T extends BlockType> TextureImage createNewTexture(T blockType, List<Palette> targetPalette, McMetaFile targetAnimation, Map.Entry<ResourceLocation, Respriter> respriterSet,
                                                                        TextureInfo info, ResourceManager manager) {
+        String blockTypeId = blockType.getId().toString();
         Respriter respriter = respriterSet.getValue();
-        TextureImage img = (info.noAnimation())
+        TextureImage img = (info.noAnimation() || ECConfigs.NO_ANIMATED_BLOCKTYPES.get().stream().anyMatch(blockTypeId::matches))
                 ? respriter.recolor(targetPalette) // noAnimation
                 : respriter.recolorWithAnimation(targetPalette, targetAnimation); // Default
 

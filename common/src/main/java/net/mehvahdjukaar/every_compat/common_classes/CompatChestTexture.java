@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.every_compat.common_classes;
 
 import net.mehvahdjukaar.every_compat.EveryCompat;
+import net.mehvahdjukaar.every_compat.configs.ECConfigs;
 import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
@@ -9,6 +10,7 @@ import net.mehvahdjukaar.moonlight.api.resources.textures.Respriter;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureOps;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.core.misc.McMetaFile;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -29,6 +31,13 @@ public class CompatChestTexture {
             "_chest", "_chest_left", "_chest_right",
             "_trapped_chest", "_trapped_chest_left", "_trapped_chest_right"
     };
+
+
+    public static boolean copyExistingChestTextures(ResourceSink sink, ResourceManager manager,
+                                                    String shortenedID, WoodType wood) {
+        return copyModProvidedChestTextures(sink, manager, shortenedID, wood)
+                || copyBundledChestTextures(sink, manager, shortenedID, wood);
+    }
 
     /**
      * Copies the chest textures that the mod adding this wood already ships onto our own chest path, so hand made
@@ -59,49 +68,49 @@ public class CompatChestTexture {
         return true;
     }
 
-
-    public static boolean copyHandmadeChestTextures(ResourceSink sink, ResourceManager manager,
-                                                    String fromShortenedId, String toShortenedID, WoodType wood) {
-        List<ResourceLocation> sources = new ArrayList<>();
-        List<ResourceLocation> sourcesMCMETA = new ArrayList<>();
-        for (String chestTextureSuffix : CHEST_TEXTURE_SUFFIXES) {
-            ResourceLocation from = EveryCompat.res("entity/chest/" + fromShortenedId + "/" +
-                    wood.getAppendableId() + chestTextureSuffix);
-            ResourceLocation textureId = ResType.TEXTURES.getPath(from);
-            ResourceLocation mcmetaId = ResType.MCMETA.getPath(from);
-
-            if (manager.getResource(textureId).isEmpty()) return false;
-            sources.add(textureId);
-            if (manager.getResource(mcmetaId).isPresent()) sourcesMCMETA.add(mcmetaId);
+    private static boolean copyBundledChestTextures(ResourceSink sink, ResourceManager manager,
+                                                    String shortenedID, WoodType wood) {
+        for (String suffix : CHEST_TEXTURE_SUFFIXES) {
+            ResourceLocation from = EveryCompat.res("entity/chest/q/" + wood.getAppendableId() + suffix);
+            if (manager.getResource(ResType.TEXTURES.getPath(from)).isEmpty()) return false;
         }
 
-        for (int idx = 0; idx < CHEST_TEXTURE_SUFFIXES.length; idx++) {
-            ResourceLocation to = EveryCompat.res("entity/chest/" + toShortenedID + "/" +
-                    wood.getAppendableId() + CHEST_TEXTURE_SUFFIXES[idx]);
+        for (String suffix : CHEST_TEXTURE_SUFFIXES) {
+            ResourceLocation from = EveryCompat.res("entity/chest/q/" + wood.getAppendableId() + suffix);
+            ResourceLocation to = EveryCompat.res("entity/chest/" + shortenedID + "/" + wood.getAppendableId() + suffix);
 
+            //also true for quark itself, these are already in place
             if (sink.alreadyHasTextureAtLocation(manager, to)) continue;
-            sink.copyResource(manager, sources.get(idx), ResType.TEXTURES.getPath(to), true);
-            if (idx < sourcesMCMETA.size()) sink.copyResource(manager, sourcesMCMETA.get(idx), ResType.MCMETA.getPath(to), true);
+            sink.copyResource(manager, ResType.TEXTURES.getPath(from), ResType.TEXTURES.getPath(to), true);
+
+            ResourceLocation m = ResType.MCMETA.getPath(from);
+            if (manager.getResource(m).isPresent()) {
+                sink.copyResource(manager, m, ResType.MCMETA.getPath(to), true);
+            }
         }
         return true;
     }
 
-    public static void generateChestTexture(ResourceSink handler, ResourceManager manager,
-                                            String shortenedID, WoodType wood,
-                                            ResourceLocation normalRLoc, ResourceLocation maskRLoc, ResourceLocation overlayRLoc,
-                                            ResourceLocation trappedORLoc,
-                                            int darkControl
-    ) {
-        generateChestTexture(handler, manager, shortenedID, wood, normalRLoc, maskRLoc, overlayRLoc, trappedORLoc,
-                darkControl, 0);
-    }
+    //      ┌──────────────────────────────────────────────────────────┐
+    //      │                 Chest Texture Generation                 │
+    //      └──────────────────────────────────────────────────────────┘
 
     public static void generateChestTexture(ResourceSink handler, ResourceManager manager,
                                             String shortenedID, WoodType wood,
-                                            ResourceLocation normalRLoc, ResourceLocation maskRLoc, ResourceLocation overlayRLoc,
-                                            ResourceLocation trappedORLoc
+                                            ResourceLocation baseLoc, ResourceLocation baseMaskLoc, ResourceLocation baseOverlayLoc,
+                                            ResourceLocation trappedOverlayLoc,
+                                            int darkControl
     ) {
-        generateChestTexture(handler, manager, shortenedID, wood, normalRLoc, maskRLoc, overlayRLoc, trappedORLoc,
+        generateChestTexture(handler, manager, shortenedID, wood, baseLoc, baseMaskLoc, baseOverlayLoc, trappedOverlayLoc,
+                darkControl, 0);
+    }
+
+    public static void generateChestTexture(ResourceSink sink, ResourceManager manager,
+                                            String shortenedID, WoodType wood,
+                                            ResourceLocation baseLoc, ResourceLocation baseMaskLoc, ResourceLocation baseOverlayLoc,
+                                            ResourceLocation trappedOverlayLoc
+    ) {
+        generateChestTexture(sink, manager, shortenedID, wood, baseLoc, baseMaskLoc, baseOverlayLoc, trappedOverlayLoc,
                 0, 0);
     }
 
@@ -109,52 +118,64 @@ public class CompatChestTexture {
      * Generate a texture for chest and trapped_chest
      *
      * @param darkControl
-     * <li>
-     *     <ol>1: Darkening 2nd darkest & 3rd darkest by 10% - OPTIONAL: darkestOffset can offset</ol>
-     *     <ol>2: Modifying Planks' texture to have Average Contrast</ol>
-     * </li>
+     * <Ol>
+     *     <li>1: Darkening 2nd darkest and 3rd darkest by 10% - OPTIONAL: darkestOffset can offset</li>
+     *     <li>2: Modifying Planks' texture to have Average Contrast</li>
+     * </ol>
      */
     public static void generateChestTexture(ResourceSink sink, ResourceManager manager, String shortenedID, WoodType wood,
-                                            ResourceLocation normalRLoc, ResourceLocation maskRLoc, ResourceLocation overlayRLoc,
-                                            ResourceLocation trappedORLoc, int darkControl, int darkestOffset) {
-        generateChestTexture(sink, manager, shortenedID, wood, normalRLoc, maskRLoc, overlayRLoc, trappedORLoc,
+                                            ResourceLocation baseLoc, ResourceLocation baseMaskLoc, ResourceLocation baseOverlayLoc,
+                                            ResourceLocation trappedOverlayLoc, int darkControl, int darkestOffset) {
+        generateChestTexture(sink, manager, shortenedID, wood, baseLoc, baseMaskLoc, baseOverlayLoc, trappedOverlayLoc,
                 darkControl, darkestOffset, "_chest", "_trapped_chest");
     }
 
     public static void generateChestTexture(ResourceSink sink, ResourceManager manager, String shortenedID, WoodType wood,
-                                            ResourceLocation normalRLoc, ResourceLocation maskRLoc, ResourceLocation overlayRLoc,
-                                            ResourceLocation trappedORLoc, int darkControl, int darkestOffset,
+                                            ResourceLocation baseLoc, ResourceLocation baseMaskLoc, ResourceLocation baseOverlayLoc,
+                                            ResourceLocation trappedOverlayLoc, int darkControl, int darkestOffset,
                                             String normalSuffix, String trappedSuffix) {
 
-        try (TextureImage texture = TextureImage.open(manager, normalRLoc);
-             @Nullable TextureImage mask = (maskRLoc == null) ? null : TextureImage.open(manager, maskRLoc);
-             TextureImage overlay = TextureImage.open(manager, overlayRLoc);
-             @Nullable TextureImage trapOverlay = (trappedORLoc == null) ? null : TextureImage.open(manager, trappedORLoc);
+        try (TextureImage texture = TextureImage.open(manager, baseLoc);
+             @Nullable TextureImage mask = (baseMaskLoc == null) ? null : TextureImage.open(manager, baseMaskLoc);
+             TextureImage baseOverlay = TextureImage.open(manager, baseOverlayLoc);
+             @Nullable TextureImage trappedOverlay = (trappedOverlayLoc == null) ? null : TextureImage.open(manager, trappedOverlayLoc);
         ) {
 
-            Respriter respriterNormal = (mask == null) ? Respriter.of(texture) : Respriter.masked(texture, mask);
-            Respriter respriterOverlay = Respriter.of(overlay);
-
-            // ──────────────────────── Create ResourceLocation ────────────────────────
+            // ────────────────────────────── Resourcelocation Setup ───────────────────────────────
             String path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + normalSuffix;
             String trapped_path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + trappedSuffix;
-            if (normalRLoc.toString().contains("left")) {
+            if (baseLoc.toString().contains("left")) {
                 path += "_left";
                 trapped_path += "_left";
-            } else if (normalRLoc.toString().contains("right")) {
+            } else if (baseLoc.toString().contains("right")) {
                 path += "_right";
                 trapped_path += "_right";
             }
 
-            // ────────────────────────── Get Plank's Texture ──────────────────────────
+            // ──────────────────────────────── Get Planks' Texture ────────────────────────────────
             try (TextureImage plankTexture = TextureImage.open(manager,
-                    RPUtils.findFirstBlockTextureLocation(manager, wood.planks))) {
+                    RPUtils.findFirstBlockTextureLocation(manager, wood.planks))
+            ) {
+                List<Palette> planksPalette = Palette.fromAnimatedImage(plankTexture);
 
-                List<Palette> plankPalette = Palette.fromAnimatedImage(plankTexture);
+                // ──────────────────────────────── Respriter Setup ────────────────────────────────
+                Respriter baseRespriter;
+                if (mask != null && plankTexture.getMcMeta() != null)
+                    baseRespriter = Respriter.masked(texture,
+                            TextureOps.createSingleFrameAnimation(mask, plankTexture.getMcMeta()));
+                else if (mask != null)
+                    baseRespriter = Respriter.masked(texture, mask);
+                else
+                    baseRespriter = Respriter.of(texture);
+
+                Respriter baseOverlayRespriter = Respriter.of(baseOverlay);
+                List<Palette> baseOverlayPalette = Palette.fromAnimatedImage(baseOverlay);
+
+                // ─────────────────────────── Modifying Planks' Palette ───────────────────────────
 
                 // Remove the lava color from brimwood_planks
                 if (wood.getId().toString().equals("regions_unexplored:brimwood")) {
-                    plankPalette.forEach(p -> {
+                    planksPalette.forEach(p -> {
                         p.reduceUp();
                         p.reduceUp();
                         p.reduceUp();
@@ -162,8 +183,8 @@ public class CompatChestTexture {
                     });
                 }
 
-                plankPalette.forEach(palette -> {
-                    int plankSize = plankPalette.size();
+                planksPalette.forEach(palette -> {
+                    int plankSize = palette.size();
                     Palette texturePalette = Palette.fromAnimatedImage(texture, mask).get(0);
                     int amount = texturePalette.size();
 
@@ -188,44 +209,51 @@ public class CompatChestTexture {
 
                 });
 
-                List<Palette> overlayPalette = Palette.fromAnimatedImage(overlay);
+                // ────────────────────────────── Generating Textures ──────────────────────────────
+                ResourceLocation normalLoc = EveryCompat.res(path);
+                if (!sink.alreadyHasTextureAtLocation(manager, normalLoc)) {
+                    ResourceLocation trappedLoc = EveryCompat.res(trapped_path);
 
-                // ──────────────────────── Generating Textures ────────────────────────
-                ResourceLocation normalRes = EveryCompat.res(path);
-                if (!sink.alreadyHasTextureAtLocation(manager, normalRes)) {
-                    ResourceLocation trappedRes = EveryCompat.res(trapped_path);
-
-                    createChestTextures(respriterNormal, respriterOverlay, plankTexture.getMcMeta(),
-                            plankPalette, overlayPalette, normalRes, trappedRes, trapOverlay, wood, sink);
+                    createChestTextures(baseRespriter, baseOverlayRespriter,
+                            plankTexture.getMcMeta(), planksPalette,
+                            baseOverlayPalette, normalLoc,
+                            trappedLoc, trappedOverlay, wood, sink);
                 }
 
             } catch (Exception ex) {
-                EveryCompat.LOGGER.error("Failed to generate Chest block texture for for: {} - {}", texture, ex);
+                EveryCompat.LOGGER.error("Failed to get plank texture for Chest Block Texture: {} - {}", Utils.getID(wood.planks), ex);
             }
         } catch (Exception ex) {
-            EveryCompat.LOGGER.error("Could not generate any Chest block texture: ", ex);
+            EveryCompat.LOGGER.error("Could not generate the Chest block texture: {} - {} ", wood.getId(), ex);
         }
     }
 
-    private static void createChestTextures(Respriter respriter, Respriter respriterO,
-                                            McMetaFile baseMeta, List<Palette> basePalette,
-                                            List<Palette> overlayPalette, ResourceLocation normalRLoc,
-                                            ResourceLocation trappedRLoc, TextureImage trappedOverlay,
+    private static void createChestTextures(Respriter baseRespriter, Respriter baseOverlayRespriter,
+                                            McMetaFile planksMcMeta, List<Palette> planksPalette,
+                                            List<Palette> baseOverlayPalette, ResourceLocation normalLoc,
+                                            ResourceLocation trappedLoc, TextureImage trappedOverlay,
                                             WoodType wood, ResourceSink sink) {
+        String woodtypeId = wood.getId().toString();
 
-        try (TextureImage recoloredBase = respriter.recolorWithAnimation(basePalette, baseMeta);
-             TextureImage recoloredOverlay = respriterO.recolorWithAnimation(overlayPalette, baseMeta)) {
+        try (TextureImage recoloredBase = (ECConfigs.NO_ANIMATED_WOODTYPES.get().stream().anyMatch(woodtypeId::matches))
+                ? baseRespriter.recolor(planksPalette)
+                : baseRespriter.recolorWithAnimation(planksPalette, planksMcMeta);
+             TextureImage recoloredOverlay = (ECConfigs.NO_ANIMATED_WOODTYPES.get().stream().anyMatch(woodtypeId::matches))
+                     ? baseOverlayRespriter.recolor(baseOverlayPalette)
+                     : baseOverlayRespriter.recolorWithAnimation(baseOverlayPalette, planksMcMeta)) {
 
             TextureOps.applyOverlayOnExisting(recoloredBase, recoloredOverlay);
 
             if (trappedOverlay != null) {
                 TextureImage trapped = recoloredBase.makeCopy();
                 TextureOps.applyOverlay(trapped, trappedOverlay);
-                sink.addTexture(trappedRLoc, trapped);
+                sink.addTexture(trappedLoc, trapped);
             }
 
             if (!wood.getNamespace().equals("blue_skies") || (wood.getNamespace().equals("blue_skies") && wood.getTypeName().equals("crystallized")))
-                sink.addTexture(normalRLoc, recoloredBase);
+                sink.addTexture(normalLoc, recoloredBase);
+        } catch (Exception e) {
+            EveryCompat.LOGGER.error("Failed to create Chest block texture for: {} - {}", normalLoc, e);
         }
     }
 
