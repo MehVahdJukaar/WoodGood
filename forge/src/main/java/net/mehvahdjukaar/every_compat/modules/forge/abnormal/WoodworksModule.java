@@ -492,12 +492,12 @@ public class WoodworksModule extends SimpleModule {
         super.addDynamicClientResources(executor);
 
         executor.accept((manager, sink) ->
-                forEachSafely("Woodworks' chest texture", trappedChests.blocks, (wood, block) -> {
+            forEachSafely("Woodworks' chest texture", trappedChests.blocks, (wood, block) -> {
                 // mods like environmental already ship chest textures for their own wood. reuse those over a recolor
                 if (copyModProvidedChestTextures(sink, manager, shortenedId(), wood)) return;
 
                 if (PlatHelper.isModLoaded("quark")
-                        && copyHandmadeChestTextures(sink, manager, "q", shortenedId(), wood)) return;
+                        && copyExistingChestTextures(sink, manager, shortenedId(), wood)) return;
 
                 // SINGLE
                 generateChestTexture(sink, manager, shortenedId(), wood,
@@ -524,7 +524,7 @@ public class WoodworksModule extends SimpleModule {
         );
 
         executor.accept((manager, sink) ->
-                forEachSafely("Woodworks' closet texture", trappedCloset.blocks, (wood, block) -> {
+            forEachSafely("Woodworks' closet texture", trappedCloset.blocks, (wood, block) -> {
                 // SINGLE
                 generateChestTexture(sink, manager, shortenedId(), wood,
                         modRes("entity/chest/bamboo/normal"),

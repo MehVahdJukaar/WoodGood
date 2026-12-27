@@ -374,7 +374,6 @@ public class QuarkModule extends SimpleModule {
 
     private void generateChestTextures(ResourceManager manager, ResourceSink sink) {
         forEachSafely("Quark's chest texture", trappedChests.blocks, (wood, block) -> {
-
             // mods like environmental already ship chest textures for their own wood. reuse those over a recolor
             if (copyModProvidedChestTextures(sink, manager, shortenedId(), wood)) return;
 
