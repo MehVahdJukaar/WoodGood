@@ -11,10 +11,11 @@ import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.SoundType;
 
-//SUPPORT: v2.0.2+
+///SUPPORT: v2.0.2+
 public class BeautifyDecorateModule extends SimpleModule {
 
     public final SimpleEntrySet<WoodType, OakTrellis> tellis;
@@ -23,7 +24,7 @@ public class BeautifyDecorateModule extends SimpleModule {
 
     public BeautifyDecorateModule(String modId) {
         super(modId, "bd");
-        var tab = ItemGroupInit.BEAUTIFY_TAB.getId();
+        ResourceLocation tab = ItemGroupInit.BEAUTIFY_TAB.getId();
 
         tellis = SimpleEntrySet.builder(WoodType.class, "trellis",
                         BlockInit.OAK_TRELLIS, () -> VanillaWoodTypes.OAK,
