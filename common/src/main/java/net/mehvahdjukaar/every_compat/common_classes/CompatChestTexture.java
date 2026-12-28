@@ -164,7 +164,7 @@ public class CompatChestTexture {
                     int stripLength = Math.max(planksPalette.size(), plankTexture.getMcMeta().requiredFrameCount());
                     baseRespriter = Respriter.masked(texture, TextureOps.createSingleFrameAnimation(mask, stripLength, plankTexture.getMcMeta()));
                 }
-                else baseRespriter = Respriter.of(texture);
+                else baseRespriter = (mask == null) ? Respriter.of(texture) : Respriter.masked(texture, mask);
 
                 Respriter baseOverlayRespriter = Respriter.of(baseOverlay);
                 List<Palette> baseOverlayPalette = Palette.fromAnimatedImage(baseOverlay);
