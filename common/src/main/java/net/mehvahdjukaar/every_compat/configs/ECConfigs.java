@@ -7,6 +7,7 @@ import net.mehvahdjukaar.moonlight.api.platform.configs.ConfigType;
 import net.mehvahdjukaar.moonlight.api.platform.configs.ModConfigHolder;
 import net.mehvahdjukaar.moonlight.api.resources.pack.PackGenerationStrategy;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 //loaded after registry
@@ -46,6 +47,13 @@ public class ECConfigs {
     public static ModConfigHolder SPEC;
     public static ModConfigHolder CLIENT_SPEC;
 
+    // ────────────────────────────────────────── Client ───────────────────────────────────────────
+    public static final Supplier<GenMode> CLIENT_GENERATION_MODE;
+    public static final Supplier<Boolean> USE_EXTERNAL_RESOURCE_PACK;
+    public static final Supplier<List<String>> NO_ANIMATED_WOODTYPES;
+    public static final Supplier<List<String>> NO_ANIMATED_BLOCKTYPES;
+
+    // ────────────────────────────────────────── Server ───────────────────────────────────────────
     public static final Supplier<TabMode> TAB_MODE;
     public static final Supplier<Boolean> TAB_ITEM_SEARCH_ENABLED;
     public static final Supplier<Boolean> CHECK_PACKET;
@@ -54,16 +62,13 @@ public class ECConfigs {
     public static final Supplier<Boolean> MOD_TOOPTIP;
     public static final Supplier<Boolean> TOOLTIPS_ADVANCED;
     public static final Supplier<GenMode> SERVER_GENERATION_MODE;
-    public static final Supplier<GenMode> CLIENT_GENERATION_MODE;
     public static final Supplier<Boolean> GENERATE_BLOCKTYPE_TAGS;
-    public static final Supplier<Boolean> USE_EXTERNAL_RESOURCE_PACK;
 
 
     static {
 
         if (PlatHelper.getPhysicalSide().isClient()) {
             ConfigBuilder builder = ConfigBuilder.create(EveryCompat.MOD_ID, ConfigType.CLIENT);
-
             builder.push("general");
             CLIENT_GENERATION_MODE = builder.comment("""
                             \nHow dynamic assets are generated. If cached the cache will regenerate once any mod or pack changes
@@ -79,13 +84,34 @@ public class ECConfigs {
                         option is off by default. Disable if there are missing textures for blocks.
                         """)
                     .define("use_external_resource_pack", false);
+            String WoodTypeMessage = """
+                    ┌──────────────────────────────────────────────────────────────────────────────┐
+                    │  Ensure WoodType's supported chests to have non-animated texture generated   │
+                    └──────────────────────────────────────────────────────────────────────────────┘
+                    EXAMPLE: no_animated_texture_for_chest = [
+                        "forestry:.*fireproof.*",\t\tCOMMENT: .* is an RegEx, it exclude all of WoodType containing "fireproof" from Forestry
+                        "biomesoplenty:.*",\t\t\tCOMMENT: .* is an RegEx, it exclude all of WoodType from Wood Mod for any Module
+                        "biomesoplenty:redwood"\t\tCOMMENT: exclude redwood from Wood Mod for any module
+                    ]
+                    NOTE: RegEx is Regular Expression
+                """;
+            NO_ANIMATED_WOODTYPES = builder.comment(WoodTypeMessage).define("no_animated_texture_for_chest", List.of());
+            String message = """
+                 ┌──────────────────────────────────────────────────────────────────────────────┐
+                 │             This APPLIED to Wood Good, Stone Zone, & Gems Realm              │
+                 └──────────────────────────────────────────────────────────────────────────────┘
+                 \nEnsure All of BlockType's supported-blocks to have non-animated texture generated.
+                 You can use the same EXAMPLE (above) for reference
+                """;
+            NO_ANIMATED_BLOCKTYPES = builder.comment(message).define("no_animated_textures", List.of());
             builder.pop();
-
             CLIENT_SPEC = builder.build();
             CLIENT_SPEC.forceLoad(); //manually load early
         } else {
             CLIENT_GENERATION_MODE = () -> GenMode.ALWAYS;
             USE_EXTERNAL_RESOURCE_PACK = () -> false;
+            NO_ANIMATED_WOODTYPES = List::of;
+            NO_ANIMATED_BLOCKTYPES = List::of;
         }
 
         ConfigBuilder builder = ConfigBuilder.create(EveryCompat.MOD_ID, ConfigType.COMMON);
@@ -142,6 +168,5 @@ public class ECConfigs {
         SPEC.forceLoad();
     }
 
-    public static void init() {
-    }
+    public static void init() {}
 }
