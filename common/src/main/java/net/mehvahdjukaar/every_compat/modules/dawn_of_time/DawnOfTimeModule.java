@@ -1,10 +1,8 @@
 package net.mehvahdjukaar.every_compat.modules.dawn_of_time;
 
 import net.mehvahdjukaar.every_compat.EveryCompat;
-import net.mehvahdjukaar.every_compat.api.RenderLayer;
-import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
-import net.mehvahdjukaar.every_compat.api.SimpleModule;
-import net.mehvahdjukaar.moonlight.api.resources.textures.Palette;
+import net.mehvahdjukaar.every_compat.api.*;
+import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -23,6 +21,8 @@ import org.dawnoftime.dawnoftime.block.templates.*;
 import org.dawnoftime.dawnoftime.util.VoxelShapes;
 
 import java.util.function.ToIntFunction;
+
+import static net.mehvahdjukaar.every_compat.api.PaletteStrategies.registerCached;
 
 
 //SUPPORT: v1.5.16+
@@ -67,9 +67,11 @@ public class DawnOfTimeModule extends SimpleModule {
         PERGOLA = SimpleEntrySet.builder(WoodType.class, "pergola",
                         getModBlock("oak_pergola"), () -> VanillaWoodTypes.OAK,
                         w -> new PergolaBlock(Utils.copyPropertySafe(w.log).ignitedByLava()))
-                .addTextureM(modRes("block/oak_pergola"), EveryCompat.res("block/dot/oak_pergola_m"))
+                .addTextureM(modRes("block/oak_pergola"),
+                        EveryCompat.res("block/dot/oak_pergola_m"),
+                        DULL_PALETTE
+                )
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .createPaletteFromPlanks(this::dullPalette)
                 .setRenderType(RenderLayer.CUTOUT_MIPPED)
                 .defaultRecipe()
                 .setTabKey(tab)
@@ -90,9 +92,11 @@ public class DawnOfTimeModule extends SimpleModule {
         BEAM = SimpleEntrySet.builder(WoodType.class, "beam",
                         getModBlock("oak_beam"), () -> VanillaWoodTypes.OAK,
                         w -> new BeamBlock(Utils.copyPropertySafe(w.log).ignitedByLava()))
-                .addTextureM(modRes("block/oak_beam"), EveryCompat.res("block/dot/oak_beam_m"))
+                .addTextureM(modRes("block/oak_beam"),
+                        EveryCompat.res("block/dot/oak_beam_m"),
+                        DULL_PALETTE
+                )
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .createPaletteFromPlanks(this::dullPalette)
                 .setRenderType(RenderLayer.CUTOUT_MIPPED)
                 .defaultRecipe()
                 .setTabKey(tab)
@@ -107,7 +111,6 @@ public class DawnOfTimeModule extends SimpleModule {
                 .addTag(BlockTags.WALLS, Registries.BLOCK)
                 .addTag(ItemTags.WALLS, Registries.ITEM)
                 .addTag(ItemTags.WALLS, Registries.ITEM)
-                .createPaletteFromPlanks(this::dullPalette)
                 .defaultRecipe()
                 .setTabKey(tab)
                 .build();
@@ -117,7 +120,6 @@ public class DawnOfTimeModule extends SimpleModule {
                         getModBlock("oak_support_beam"), () -> VanillaWoodTypes.OAK,
                         w -> new SupportBeamBlock(Utils.copyPropertySafe(w.planks).ignitedByLava()))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .createPaletteFromPlanks(this::dullPalette)
                 .defaultRecipe()
                 .setTabKey(tab)
                 .build();
@@ -170,9 +172,8 @@ public class DawnOfTimeModule extends SimpleModule {
                         w -> new SpruceLowTableBlock(Utils.copyPropertySafe(w.log).noOcclusion()
                                 .strength(2.0F, 6.0F).lightLevel(litBlockEmission(14))))
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .addTexture(modRes("block/spruce_low_table"))
+                .addTexture(modRes("block/spruce_low_table"), DULL_PALETTE)
                 .addTile(getModTile("displayer"))
-                .createPaletteFromPlanks(this::dullPalette)
                 .defaultRecipe()
                 .setTabKey(tab)
                 .build();
@@ -183,22 +184,27 @@ public class DawnOfTimeModule extends SimpleModule {
                         w -> new ChairBlock(Utils.copyPropertySafe(w.log).noOcclusion()
                                 .strength(2.0F, 6.0F), 3.0F,
                                 VoxelShapes.SPRUCE_LEGLESS_CHAIR_SHAPES))
-                .addTextureM(modRes("block/spruce_legless_chair"), EveryCompat.res("block/dot/spruce_legless_chair_m"))
+                .addTextureM(modRes("block/spruce_legless_chair"),
+                        EveryCompat.res("block/dot/spruce_legless_chair_m"),
+                        DULL_PALETTE
+                )
                 .addTag(BlockTags.MINEABLE_WITH_AXE, Registries.BLOCK)
-                .createPaletteFromPlanks(this::dullPalette)
                 .defaultRecipe()
                 .setTabKey(tab)
                 .build();
         this.addEntry(LEGLESS_CHAIR);
     }
 
-    private void dullPalette(Palette p) {
-        p.add(p.increaseInner());
-        p.add(p.increaseInner());
-        p.remove(p.getLightest());
-        p.remove(p.getDarkest());
-        p.remove(p.getDarkest());
-    }
+    public static final PaletteStrategy DULL_PALETTE = registerCached((blockType, manager) -> PaletteStrategies.makePaletteFromChild(
+            blockType, manager, VanillaWoodChildKeys.PLANKS, null,
+            p -> {
+                p.add(p.increaseInner());
+                p.add(p.increaseInner());
+                p.remove(p.getLightest());
+                p.remove(p.getDarkest());
+                p.remove(p.getDarkest());
+            }
+    ));
 
     @SuppressWarnings("SameParameterValue")
     private static ToIntFunction<BlockState> litBlockEmission(int lightValue) {
