@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.every_compat.common_classes;
 
 import net.mehvahdjukaar.every_compat.EveryCompat;
+import net.mehvahdjukaar.every_compat.configs.ECConfigs;
 import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
@@ -140,7 +141,7 @@ public class CompatChestTexture {
              @Nullable TextureImage trappedOverlay = (trappedOverlayLoc == null) ? null : TextureImage.open(manager, trappedOverlayLoc);
         ) {
 
-            // ─────────────────────── Creating Resourcelocation ───────────────────────
+            // ────────────────────────────── Resourcelocation Setup ───────────────────────────────
             String path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + normalSuffix;
             String trapped_path = "entity/chest/" + shortenedID + "/" + wood.getAppendableId() + trappedSuffix;
             if (baseLoc.toString().contains("left")) {
@@ -151,13 +152,13 @@ public class CompatChestTexture {
                 trapped_path += "_right";
             }
 
-            // ───────────────────────── Get Planks' Texture' ──────────────────────────
+            // ──────────────────────────────── Get Planks' Texture ────────────────────────────────
             try (TextureImage plankTexture = TextureImage.open(manager,
                     RPUtils.findFirstBlockTextureLocation(manager, wood.planks))
             ) {
                 List<Palette> planksPalette = Palette.fromAnimatedImage(plankTexture);
 
-                // ────────────────────────── Respriter Setup ──────────────────────────
+                // ──────────────────────────────── Respriter Setup ────────────────────────────────
                 Respriter baseRespriter;
                 if (mask != null && plankTexture.getMcMeta() != null) {
                     int stripLength = Math.max(planksPalette.size(), plankTexture.getMcMeta().requiredFrameCount());
@@ -168,7 +169,7 @@ public class CompatChestTexture {
                 Respriter baseOverlayRespriter = Respriter.of(baseOverlay);
                 List<Palette> baseOverlayPalette = Palette.fromAnimatedImage(baseOverlay);
 
-                // ──────────────────── Modifying Planks' Palette' ─────────────────────
+                // ─────────────────────────── Modifying Planks' Palette ───────────────────────────
 
                 // Remove the lava color from brimwood_planks
                 if (wood.getId().toString().equals("regions_unexplored:brimwood")) {
@@ -180,35 +181,33 @@ public class CompatChestTexture {
                     });
                 }
 
-                if (plankTexture.getMcMeta() == null) {
-                    planksPalette.forEach(palette -> {
-                        int plankSize = palette.size();
-                        Palette texturePalette = Palette.fromAnimatedImage(texture, mask).getFirst();
-                        int amount = texturePalette.size();
+                planksPalette.forEach(palette -> {
+                    int plankSize = palette.size();
+                    Palette texturePalette = Palette.fromAnimatedImage(texture, mask).getFirst();
+                    int amount = texturePalette.size();
 
-                        if (plankSize != amount) {
-                            palette.matchSize(amount);
-                        }
+                    if (plankSize != amount) {
+                        palette.matchSize(amount);
+                    }
 
-                        // brimwood_chest need to retain their darkness
-                        if (!wood.getId().toString().equals("regions_unexplored:brimwood")) {
-                            switch (darkControl) {
-                                case 2: {
-                                    palette.multiplyContrast(0.5F);
-                                    break;
-                                }
-                                case 1: {
-                                    palette.getDarkest(1 + darkestOffset).getDarkened();
-                                    palette.getDarkest(2 + darkestOffset).getDarkened();
-                                    break;
-                                }
+                    // brimwood_chest need to retain their darkness
+                    if (!wood.getId().toString().equals("regions_unexplored:brimwood")) {
+                        switch (darkControl) {
+                            case 2: {
+                                palette.multiplyContrast(0.5F);
+                                break;
+                            }
+                            case 1: {
+                                palette.getDarkest(1 + darkestOffset).getDarkened();
+                                palette.getDarkest(2 + darkestOffset).getDarkened();
+                                break;
                             }
                         }
+                    }
 
-                    });
-                }
+                });
 
-                // ──────────────────────── Generating Textures ────────────────────────
+                // ────────────────────────────── Generating Textures ──────────────────────────────
                 ResourceLocation normalLoc = EveryCompat.res(path);
                 if (!sink.alreadyHasTextureAtLocation(manager, normalLoc)) {
                     ResourceLocation trappedLoc = EveryCompat.res(trapped_path);
@@ -232,10 +231,14 @@ public class CompatChestTexture {
                                             List<Palette> baseOverlayPalette, ResourceLocation normalLoc,
                                             ResourceLocation trappedLoc, TextureImage trappedOverlay,
                                             WoodType wood, ResourceSink sink) {
+        String woodtypeId = wood.getId().toString();
 
-        try {
-            TextureImage recoloredBase = baseRespriter.recolorWithAnimation(planksPalette, planksMcMeta);
-            TextureImage recoloredOverlay = baseOverlayRespriter.recolorWithAnimation(baseOverlayPalette, planksMcMeta);
+        try (TextureImage recoloredBase = (ECConfigs.NO_ANIMATED_WOODTYPES.get().stream().anyMatch(woodtypeId::matches))
+                ? baseRespriter.recolor(planksPalette)
+                : baseRespriter.recolorWithAnimation(planksPalette, planksMcMeta);
+             TextureImage recoloredOverlay = (ECConfigs.NO_ANIMATED_WOODTYPES.get().stream().anyMatch(woodtypeId::matches))
+                     ? baseOverlayRespriter.recolor(baseOverlayPalette)
+                     : baseOverlayRespriter.recolorWithAnimation(baseOverlayPalette, planksMcMeta)) {
 
             TextureOps.applyOverlayOnExisting(recoloredBase, recoloredOverlay);
 
