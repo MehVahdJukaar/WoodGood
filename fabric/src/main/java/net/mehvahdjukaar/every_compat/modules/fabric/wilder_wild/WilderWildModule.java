@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.every_compat.modules.fabric.wilder_wild;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.frozenblock.wilderwild.block.HollowedLogBlock;
 import net.mehvahdjukaar.every_compat.EveryCompat;
@@ -50,8 +51,10 @@ public class WilderWildModule extends EveryCompatModule {
                 .requiresChildren("stripped_log", "wood") //REASON: textures, recipes
                 //TEXTURES: stripped_oak_log, log_top
                 //REASON: using the vanilla textures instead of generated textures
-                .addModelTransform(m -> m.replaceWithTextureFromChild(
-                        "wilderwild:block/hollowed_oak_log", "log",
+                .addModelTransform(m -> m.replaceString(
+                        "\"side\": \"wilderwild:block/hollowed_oak_log\"", "\"side\": \"minecraft:block/oak_log\""
+                ).replaceWithTextureFromChild(
+                        "minecraft:block/oak_log", "log",
                         CompatSpritesHelper.LOOKS_LIKE_SIDE_LOG_TEXTURE
                 ))
 //-                .addTexture(modRes("block/hollowed_oak_log"), PaletteStrategies.LOG_SIDE_STANDARD)
@@ -84,8 +87,10 @@ public class WilderWildModule extends EveryCompatModule {
                 .requiresChildren("stripped_log", "stripped_wood") //REASON: textures, recipes
                 //TEXTURES: stripped_log, stripped_log_top
                 //REASON: using the vanilla textures instead of generated textures
-                .addModelTransform(m -> m.replaceWithTextureFromChild(
-                        "wilderwild:block/stripped_hollowed_oak_log", "stripped_log",
+                .addModelTransform(m -> m.replaceString(
+                        "\"side\": \"wilderwild:block/stripped_hollowed_oak_log\"", "\"side\": \"minecraft:block/stripped_oak_log\""
+                ).replaceWithTextureFromChild(
+                        "minecraft:block/stripped_oak_log", "stripped_log",
                         CompatSpritesHelper.LOOKS_LIKE_SIDE_LOG_TEXTURE
                 ))
 //-                .addTexture(modRes("block/stripped_hollowed_oak_log"), PaletteStrategies.STRIPPED_LOG_SIDE_STANDARD)
@@ -145,7 +150,8 @@ public class WilderWildModule extends EveryCompatModule {
             forEachSafely("hollowed log recipe", hollow_logs.blocks, (wood, block) -> {
                 // Variables
                 Identifier recipeLoc = ResType.RECIPES.getPath("wilderwild:oak_planks_from_hollowed");
-                Identifier newRecipeLoc = EveryCompat.res(wood.getTypeName() + "_planks_from_hollowed");
+                Identifier newRecipeLoc = EveryCompat.res(shortenedId() + "/" + wood.getNamespace() + "/" +
+                        wood.getTypeName() + "_planks_from_hollowed");
                 Identifier tagRLoc = EveryCompat.res(shortenedId() + "/" + wood.getNamespace() + "/" + "hollowed_" +
                         wood.getTypeName() + "_logs");
 
@@ -158,11 +164,10 @@ public class WilderWildModule extends EveryCompatModule {
                     JsonObject recipe = RPUtils.deserializeJson(recipeStream);
 
                     // Editing the recipe
-                    recipe.getAsJsonArray("ingredients").get(0).getAsJsonObject()
-                            .addProperty("tag", tagRLoc.toString());
+                    recipe.getAsJsonArray("ingredients").set(0, new JsonPrimitive("#" + tagRLoc));
 
                     recipe.getAsJsonObject("result")
-                            .addProperty("item", Utils.getID(wood.planks).toString());
+                            .addProperty("id", Utils.getID(wood.planks).toString());
 
                     // Adding to the resources
                     if (hasAddedNewTag) sink.addJson(newRecipeLoc, recipe, ResType.RECIPES);

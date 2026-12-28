@@ -12,6 +12,10 @@
 | - **(LIMITED)**: The mod will be only limited to specific version so it is still supported but newer version won't be supported   |
 |                                                                                                                                   |
 
+## v3.0.2
+- Ported many many recent fixes from 1.21
+
+
 ---
 ## v3.0.2
 

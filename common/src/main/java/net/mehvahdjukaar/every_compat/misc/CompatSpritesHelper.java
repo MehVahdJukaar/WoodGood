@@ -252,7 +252,7 @@ public class CompatSpritesHelper {
 
         // -------------------- Biomes O' Plenty
         // Leaves
-        addOptional("biomesoplenty:null_leaves", "_leaves", "biomesoplenty:block/null_overlay");
+        addOptional("biomesoplenty:null_leaves", "_leaves", "biomesoplenty:block/null_leaves");
         addOptional("biomesoplenty:snowblossom_leaves", "_leaves", "biomesoplenty:block/snowblossom_leaves");
 
         // -------------------- Environmental
@@ -405,7 +405,7 @@ public class CompatSpritesHelper {
 
         // -------------------- The Twilight Forest
         //TODO: temp & remove later when Moonlight-Lib is fixed
-        addOptional("twilightforest", "mangrove_planks", "all", "block/wood/planks_mangrove_1"); //REASON: planks_mangrove_3 somehow caused Index 0 out of bounds for length 0
+        addOptional("twilightforest", "mangrove_planks", "all", "block/mangrove_planks"); //REASON: planks_mangrove_3 somehow caused Index 0 out of bounds for length 0
 
         // Leaves
         addOptional("twilightforest:beanstalk_leaves", "_leaves", "minecraft:block/azalea_leaves");

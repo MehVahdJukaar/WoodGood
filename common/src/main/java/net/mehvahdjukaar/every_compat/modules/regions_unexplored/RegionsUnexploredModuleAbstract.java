@@ -9,7 +9,6 @@ import net.mehvahdjukaar.every_compat.misc.CompatSpritesHelper;
 import net.mehvahdjukaar.every_compat.misc.HardcodedBlockType;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
 import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
-import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.resources.textures.Palette;
 import net.mehvahdjukaar.moonlight.api.resources.textures.Respriter;
@@ -34,7 +33,6 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import static net.mehvahdjukaar.every_compat.misc.TaskRunnerWithFailureCollection.forEachSafely;
 import static net.mehvahdjukaar.every_compat.misc.UtilityTag.createAndAddCustomTags;
 
 ///SUPPORT: v0.6.3+
@@ -64,7 +62,6 @@ public abstract class RegionsUnexploredModuleAbstract extends EveryCompatModule 
                 .setTab(tab)
                 .setRenderType(RenderLayer.CUTOUT)
                 .addRecipe(modRes("oak_branch_from_oak_log"))
-                //RECIPE-GENERATED: stick_from_oak_branch
                 .build();
         this.addEntry(branches);
 
@@ -84,7 +81,7 @@ public abstract class RegionsUnexploredModuleAbstract extends EveryCompatModule 
                 .addTag(modRes("replaceable_blocks"), Registries.BLOCK)
                 .setTab(tab)
                 .setRenderType(RenderLayer.CUTOUT)
-                .addRecipe(modRes("dark_oak_sapling_from_dark_oak_shrub"))
+                .addRecipe(Identifier.withDefaultNamespace("dark_oak_sapling_from_dark_oak_shrub"))
                 .addRecipe(modRes("dark_oak_shrub"))
                 .copyParentDrop()
                 .copyParentTint()
@@ -110,23 +107,6 @@ public abstract class RegionsUnexploredModuleAbstract extends EveryCompatModule 
     public void addDynamicServerResources(Consumer<ResourceGenTask> executor) {
         super.addDynamicServerResources(executor);
 
-        String recipe = """
-                {
-                    "type": "minecraft:crafting_shapeless",
-                    "category": "misc",
-                    "group": "stick",
-                    "ingredients": [
-                        {
-                            "item": "[BRANCH]"
-                        }
-                    ],
-                    "result": {
-                    "count": 4,
-                    "id": "minecraft:stick"
-                    }
-                }
-                """;
-
         executor.accept((manager, sink) -> {
             for (WoodType woodType : WoodTypeRegistry.INSTANCE) {
                 if (HardcodedBlockType.isKnownVanillaWood(woodType) || woodType.getNamespace().equals("regions_unexplored")) continue;
@@ -135,13 +115,6 @@ public abstract class RegionsUnexploredModuleAbstract extends EveryCompatModule 
                 createAndAddCustomTags(Identifier.withDefaultNamespace("planks"), sink, woodType.planks);
                 createAndAddCustomTags(Identifier.parse("forge:planks"), sink, woodType.planks);
             }
-
-            forEachSafely("branch recipe", branches.blocks, (wt, block) -> {
-                String newRecipe = recipe.replace("[BRANCH]", Utils.getID(block).toString());
-
-                sink.addBytes(EveryCompat.res(wt.createPathWith(shortenedId(), "stick_from", "branch")),
-                        newRecipe.getBytes(), ResType.RECIPES);
-            });
         });
 
     }
