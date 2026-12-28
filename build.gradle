@@ -448,10 +448,9 @@ ext {
 
 tasks.register('buildAndPublishAll') {
     dependsOn ':clean'
-    dependsOn ':common:clean'
-    dependsOn ':fabric:clean'
-    dependsOn ':forge:clean'
-    dependsOn ':build'
+    dependsOn ':common:build'
+    dependsOn ':fabric:build'
+    dependsOn ':forge:build'
     dependsOn ':fabric:publishMods'
     dependsOn ':forge:publishMods'
     dependsOn ':publish'
