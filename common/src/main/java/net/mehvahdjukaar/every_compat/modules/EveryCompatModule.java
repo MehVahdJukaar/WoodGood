@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
 import net.mehvahdjukaar.every_compat.misc.UtilityTag;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -40,15 +41,31 @@ public abstract class EveryCompatModule extends SimpleModule {
     }
 
     protected final Supplier<CreativeModeTab> getModTab(String id) {
-        return memor(id, BuiltInRegistries.CREATIVE_MODE_TAB);
+        return getTab(id.contains(":") ? Identifier.parse(id) : modRes(id));
     }
 
     protected final Supplier<CreativeModeTab> getTab(Identifier id) {
-        return Suppliers.memoize(() -> BuiltInRegistries.CREATIVE_MODE_TAB.getValue(id));
+        return Suppliers.memoize(() -> getTabOrFirstInNamespace(id));
     }
 
     protected final Supplier<CreativeModeTab> getTab(ResourceKey<CreativeModeTab> id) {
-        return Suppliers.memoize(() -> BuiltInRegistries.CREATIVE_MODE_TAB.getValue(id));
+        return getTab(id.identifier());
+    }
+
+    private CreativeModeTab getTabOrFirstInNamespace(Identifier id) {
+        var reg = BuiltInRegistries.CREATIVE_MODE_TAB;
+        CreativeModeTab tab = reg.getValue(id);
+        if (tab != null) return tab;
+        if (PlatHelper.isDev()) throw new IllegalStateException("Could not find creative tab " + id);
+
+        for (CreativeModeTab t : reg) {
+            Identifier key = reg.getKey(t);
+            if (key.getNamespace().equals(id.getNamespace())) {
+                EveryCompat.LOGGER.warn("Could not find creative tab {}, using {} instead", id, key);
+                return t;
+            }
+        }
+        throw new IllegalStateException("Could not find creative tab " + id + " nor any other tab from " + id.getNamespace());
     }
 
     //internal use only. If you are a mod adding a module in your mod use by reference
