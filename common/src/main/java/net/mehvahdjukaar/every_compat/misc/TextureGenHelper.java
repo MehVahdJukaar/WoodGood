@@ -27,7 +27,7 @@ import java.util.*;
 //Sprite Helper is too big
 public class TextureGenHelper {
 
-    //TODO: this is unmanageable. needs to be split in smaller manageable bits and commented better
+    //TODO: New TextureGeneration Class is required to replace this messy code
     public static <T extends BlockType, O extends ItemLike> void generateDefault(ResourceSink sink, ResourceManager manager,
                                                              String modId,
                                                              Set<TextureInfo> textureInfos, T baseType,
@@ -96,28 +96,20 @@ public class TextureGenHelper {
                 } else {
                     imagesToClose.add(main);
 
-                    /// Add mask if available to the texture before Respriters (Map)
+                    // ───────────────────────────── With Mask Texture ─────────────────────────────
                     if (maskId != null) {
                         TextureImage mask;
-                        /// Disabled for now because autoMask() is not being used...
-//                            if (textureInfo.autoMask()) {
-//                                if (mergePalette) {
-//                                    globalPalette.addAll(oakPlanksPalette);
-//                                    partialRespriters.put(textureId, main);
-//                                } else {
-//                                    respriters.put(textureId, Respriter.ofPalette(main, oakPlanksPalette));
-//                                }
-//                            } else {
-                            mask = TextureImage.open(manager, maskId);
-                            if (mergePalette) {
-                                globalPalette.addAll(Palette.fromImage(main, mask, 0));
-                                partialRespriters.put(textureId, main);
-                            } else {
-                                respriters.put(textureId, Respriter.masked(main, mask));
-                            }
-//                            }
-
-                    } else {
+                        mask = TextureImage.open(manager, maskId);
+                        if (mergePalette) {
+                            globalPalette.addAll(Palette.fromImage(main, mask, 0));
+                            partialRespriters.put(textureId, main);
+                        }
+                        else { // Default - Add non-animated mask texture
+                            respriters.put(textureId, Respriter.masked(main, mask));
+                        }
+                    }
+                    // ─────────────────────────── Without Mask Texture ────────────────────────────
+                    else {
                         if (mergePalette) {
                             globalPalette.addAll(Palette.fromImage(main, null, 0));
                             partialRespriters.put(textureId, main);
@@ -142,7 +134,7 @@ public class TextureGenHelper {
 
     /**
      * <p style="color: YELLOW;">STAGE-2A:</p>
-     * Get BlockType &amp; Block by iterating entries (Map)<br><br>
+     * Get BlockType and Block by iterating entries (Map)<br><br>
      *
      * <p style="color: SILVER;">DETAILS:</p>
      * 1) iterateEntryAndThenCreateNewPath()<br>
@@ -205,6 +197,7 @@ public class TextureGenHelper {
     ) {
         for (var info : infoPerTextures.get(oldTextureId)) {
             failures.runSafely("texture generation", () -> blockId + " (" + info.texture() + ")", () -> {
+
                 // return the texture of: WoodType: Planks, StoneType: stone, LeavesType: leaves
                 var pal = info.paletteStrategy().getPaletteAndAnimation(blockType, manager);
                 McMetaFile targetAnimation = pal.animation();
@@ -224,7 +217,7 @@ public class TextureGenHelper {
                     String textureOldPath = info.customTexturePath();
                     String transformedPath = BlockTypeResTransformer.replaceTypeNoNamespace(textureOldPath, blockType, blockId, baseType.getTypeName());
                     newId = blockId.withPath(transformedPath);
-                } else if (Objects.nonNull(info.replacePath())) {
+                } else if (info.replacePath() != null) {
                     String transformedPath = newPath.replace(info.replacePath().getFirst(), info.replacePath().getSecond());
                     newId = blockId.withPath(transformedPath);
                 } else if (info.keepNamespace()) {
