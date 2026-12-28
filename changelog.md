@@ -12,6 +12,15 @@
 |                                                                                                                                   |
 
 ---
+## v2.9.33
+
+### CHANGES:
+- **Every Compat** (C):
+  - Improved texture-generation
+  - Added 2 new configs to `everycomp-client` side for which BlockTypes shouldn't have animated texture generated.
+
+---
+
 ## v2.9.32
 
 ### CHANGES:
