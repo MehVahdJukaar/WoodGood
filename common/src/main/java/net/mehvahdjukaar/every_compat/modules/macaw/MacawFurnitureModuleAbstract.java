@@ -103,7 +103,7 @@ public abstract class MacawFurnitureModuleAbstract extends EveryCompatModule {
 
     public MacawFurnitureModuleAbstract(String modId) {
         super(modId, "mcfur");
-        Identifier tab =  modRes("furnitures");
+        Identifier tab = (PlatHelper.getPlatform().isFabric()) ? modRes(modId) : modRes("furnitures");
 
         String entityType = (PlatHelper.getPlatform().isFabric()) ? "box_block" : "furniture_storage";
 

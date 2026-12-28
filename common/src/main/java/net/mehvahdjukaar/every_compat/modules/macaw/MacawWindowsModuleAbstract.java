@@ -5,6 +5,7 @@ import net.mehvahdjukaar.every_compat.api.PaletteStrategy;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -41,7 +42,7 @@ public abstract class MacawWindowsModuleAbstract extends EveryCompatModule {
 
     public MacawWindowsModuleAbstract(String modId) {
         super(modId, "mcw");
-        Identifier tab = modRes(modId);
+        Identifier tab = (PlatHelper.getPlatform().isFabric()) ? modRes("windows") : modRes(modId);
 
         window = SimpleEntrySet.builder(WoodType.class, "window",
                         getModBlock("oak_window"), () -> VanillaWoodTypes.OAK,

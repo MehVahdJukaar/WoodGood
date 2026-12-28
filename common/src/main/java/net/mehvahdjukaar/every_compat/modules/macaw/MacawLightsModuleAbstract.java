@@ -4,7 +4,6 @@ import net.mehvahdjukaar.every_compat.EveryCompat;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.core.particles.ParticleOptions;
@@ -30,9 +29,7 @@ public abstract class MacawLightsModuleAbstract extends EveryCompatModule {
 
     public MacawLightsModuleAbstract(String modId) {
         super(modId, "mcl");
-        Supplier<CreativeModeTab> tab = (PlatHelper.getPlatform().isFabric())
-                ? getTab(modRes("lightsgroup"))
-                : getTab(modRes(modId));
+        Supplier<CreativeModeTab> tab = getTab(modRes(modId));
 
         SOUL_TIKI_TORCH = SimpleEntrySet.builder(WoodType.class, "tiki_torch", "soul",
                         getModBlock("soul_oak_tiki_torch"), () -> VanillaWoodTypes.OAK,

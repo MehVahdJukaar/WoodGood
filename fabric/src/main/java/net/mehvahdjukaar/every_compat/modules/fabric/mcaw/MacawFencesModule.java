@@ -21,7 +21,7 @@ public class MacawFencesModule extends MacawFencesModuleAbstract {
 
     @Override
     public Identifier getTabKey() {
-        return modRes("fencesgroup");
+        return modRes(modId);
     }
 
     @Override

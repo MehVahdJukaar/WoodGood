@@ -3,7 +3,6 @@ package net.mehvahdjukaar.every_compat.modules.macaw;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.core.registries.Registries;
@@ -35,9 +34,7 @@ public abstract class MacawRoofsModuleAbstract extends EveryCompatModule {
 
     public MacawRoofsModuleAbstract(String modId) {
         super(modId, "mcr");
-        Supplier<CreativeModeTab> tab = (PlatHelper.getPlatform().isFabric())
-                ? getTab(modRes("roofs"))
-                : getTab(modRes(modId));
+        Supplier<CreativeModeTab> tab = getTab(modRes(modId));
 
         ATTIC_ROOFS = SimpleEntrySet.builder(WoodType.class, "attic_roof",
                         getModBlock("oak_attic_roof"), () -> VanillaWoodTypes.OAK,

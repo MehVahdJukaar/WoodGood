@@ -6,7 +6,6 @@ import net.mehvahdjukaar.every_compat.api.PaletteStrategy;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
@@ -51,7 +50,7 @@ public abstract class MacawDoorsModuleAbstract extends EveryCompatModule {
 
     public MacawDoorsModuleAbstract(String modId) {
         super(modId, "mcd");
-        Identifier tab = (PlatHelper.getPlatform().isFabric()) ? modRes("inv") : modRes(modId);
+        Identifier tab = modRes(modId);
 
         WaffleDoors = SimpleEntrySet.builder(WoodType.class, "waffle_door",
                         getModBlock("oak_waffle_door"), () -> VanillaWoodTypes.OAK,

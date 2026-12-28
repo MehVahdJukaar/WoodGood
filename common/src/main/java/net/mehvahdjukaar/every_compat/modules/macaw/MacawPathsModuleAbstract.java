@@ -22,7 +22,7 @@ public abstract class MacawPathsModuleAbstract extends EveryCompatModule {
     public MacawPathsModuleAbstract(String modId) {
         super(modId, "mcp");
 
-        Supplier<CreativeModeTab> tab = (PlatHelper.getPlatform().isFabric()) ? getModTab("pathgroup") : getModTab("pathsitemgroup");
+        Supplier<CreativeModeTab> tab = (PlatHelper.getPlatform().isFabric()) ? getModTab(modId) : getModTab("pathsitemgroup");
 
         planks_path = SimpleEntrySet.builder(WoodType.class, "planks_path",
                         getModBlock("oak_planks_path"), () -> VanillaWoodTypes.OAK,
