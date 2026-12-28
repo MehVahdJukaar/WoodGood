@@ -13,6 +13,19 @@
 |                                                                                                                                   |
 
 ---
+## v2.11.66
+
+### CHANGES
+- **Every Compat** (C): 
+  - Improved Chests' texture generation to account for planks' animated texture
+  - Improved texture-generation
+  - Added 2 new configs to `everycomp-client` side for which BlockTypes shouldn't have animated texture generated.
+
+### FIXES:
+- **Handcrafted** (C): Fixed the crash with Sleep-Tight when placing fancy_bed - [Sleep-Tight#148](https://github.com/MehVahdJukaar/sleep_tight/issues/148)
+
+---
+
 ## v2.11.65
 
 ### CHANGES:
